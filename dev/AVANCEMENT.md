@@ -22,7 +22,7 @@ Seule liste de ce qui reste à faire, à vérifier, à décider ou à surveiller
 | `dev/AVANCEMENT.md` | source : ce qui reste |
 | `game/fetch.sh`, `game/checksums.sha256` | source : version du jeu étudiée |
 | `sim/` | source : simulateur, contrôle de parité, banc des bots (`run-bot.js`, `run-pilot.js`), trace (`trace.js`), recherche de réglages (`tune.js`), chronos de phase (`p1time.js`, `p3run.js`), instantanés (`snapshot.js`), anticipation par simulation (`run-mpc.js`) |
-| `bot/` | source : le pilote (`core.js`) |
+| `bot/` | source : le pilote (`core.js`), sa version (`version.json`), le script utilisateur construit (`paperclip.user.js`, par `build.js`) |
 
 ## Lignes
 
@@ -54,3 +54,4 @@ Seule liste de ce qui reste à faire, à vérifier, à décider ou à surveiller
 | PC-24 | P2 | simulateur | Le saut de l'animation des batailles quand aucune ne tourne (`sim.js`, `sim-jsdom.js`) n'est pas couvert par le contrôle de parité, qui ne joue que le début de partie : parité à contrôler sur une partie entrée dans l'espace | Claude | — | ouvert |
 | PC-25 | P2 | bot | Panneau du script utilisateur (mode Conseil et bascules par module), lot d'interface à part : skill `interface-outil` (captures, contrastes, relecture ciblée) | Claude | — | ouvert |
 | PC-26 | P2 | stratégie | Anticipation par simulation (`sim/run-mpc.js`) : mesurer le gain sur une partie complète, puis la porter dans le navigateur (simulateur léger dans un worker) pour le mode Conseil | Claude | — | ouvert |
+| PC-27 | P2 | bot | Essai du script utilisateur dans un vrai navigateur (Tampermonkey, page officielle), sur une page sans sauvegarde de Romain : le jeu sauvegarde dans le navigateur et l'essai écraserait sa partie | Claude, Romain pour l'installation | — | ouvert |

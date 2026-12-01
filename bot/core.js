@@ -46,6 +46,7 @@
     probeFac: 1, probeHarv: 1, probeWire: 1, // points kept on the matter pipeline
     probeCombat: 4,        // points on combat once drifters exceed warAt (without them battles are lost and probes stall)
     warAt: 1e6,
+    launchProbes: 3000,
     exploreAt: 4e32,       // probes from which every point goes to speed and exploration (Zurd: ~400 nonillion)
     yomiKeepSpace: 0,      // yomi kept aside in space (the rest buys probe trust)
     skipProjects: ['projectButton118', 'projectButton128'],
@@ -355,8 +356,8 @@
     }
     for (const k of STATS) if (g[VAR[k]] > target[k]) { click('btnLowerProbe' + BTN(k), 'design'); return; }
     for (const k of STATS) if (g[VAR[k]] < target[k] && (k !== 'combat' || $('btnRaiseProbeCombat'))) { if (click('btnRaiseProbe' + BTN(k), 'design')) return; }
-    // launch probes while there are none, or while clips are plenty
-    if (g.probeCount < 1 && g.unusedClips >= g.probeCost) click('btnMakeProbe', 'probe');
+    // launch the first probes by hand (Zurd: 3,000, more is useless); they then replicate
+    if (g.probeLaunchLevel < PARAMS.launchProbes && g.unusedClips >= g.probeCost * 2) click('btnMakeProbe', 'probe');
   }
 
   // ---- targeted cheats (decision of 01/12/2026): only the game's own cheat functions, only for the

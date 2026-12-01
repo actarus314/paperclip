@@ -35,7 +35,7 @@ function createGame({ dir = GAME_DIR, seed = 1, save = null } = {}) {
       removeItem: k => storage.delete(k), clear: () => storage.clear(),
     },
     Audio: function () { return { play() { return Promise.resolve(); }, pause() {}, addEventListener() {}, load() {} }; },
-    gtag() {}, alert() {}, confirm: () => true,
+    gtag() {}, alert() {}, confirm: () => true, addEventListener() {}, removeEventListener() {},
     navigator: { userAgent: 'sim' }, location: { href: 'https://www.decisionproblem.com/paperclips/index2.html', reload() {} },
   };
   vm.createContext(ctx);

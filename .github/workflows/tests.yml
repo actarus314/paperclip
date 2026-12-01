@@ -28,6 +28,13 @@ jobs:
       - name: Parity with jsdom
         working-directory: sim
         run: node parity.js 300 7
+      # The userscript is built from bot/core.js and must be up to date
+      - name: Userscript up to date
+        run: node bot/build.js --check
+      # The built userscript plays 30 game minutes without error and makes progress
+      - name: Bot smoke test
+        working-directory: sim
+        run: node smoke.js
   lint:
     # actionlint: workflow errors; zizmor: GitHub Actions security issues
     runs-on: ubuntu-latest
