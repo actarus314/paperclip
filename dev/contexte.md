@@ -28,6 +28,8 @@ Bot de conseil et de clics automatiques pour Universal Paperclips (Frank Lantz, 
 
 ## Pièges
 
+- Réglages du dépôt GitHub : le relais git de la session les lit mais refuse de les écrire ; ils se font dans le Chrome de Romain, et une règle de dépôt demande sa passkey (01/12/2026).
+
 - Le jeu lit des éléments de la page comme variables globales (accès nommé du navigateur, par exemple `btnLowerProbeHaz`) : la page factice le reproduit (`sim/lightdom.js`).
 - Plusieurs attributs `id` de `index2.html` ne sont pas entre guillemets.
 - Une exception dans la boucle principale du jeu saute la suite du tick sans arrêter le jeu : une erreur muette fausse la partie ; le simulateur les relève dans `errors`.
