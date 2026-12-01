@@ -7,21 +7,24 @@ const full = require('./sim-jsdom');
 const seconds = +(process.argv[2] || 600);
 const seed = +(process.argv[3] || 7);
 
-function drive(w, advance) { // simple policy that goes through the early game
+// Simple policy that goes through the early game, clicking the page's buttons as a bot does
+// (a button disabled by the game ignores the click, in both pages).
+function drive(w, click, advance) {
   for (let s = 0; s < seconds * 10; s++) {
-    if (w.wire >= 1) w.clipClick(1);
-    if (w.wire < 300 && w.funds >= w.wireCost) w.buyWire();
-    if (w.autoClipperFlag === 1 && w.funds >= w.clipperCost + 30) w.makeClipper();
-    if (w.unsoldClips > 300 && w.margin > 0.02) w.lowerPrice(); else if (w.unsoldClips < 50) w.raisePrice();
+    click('btnMakePaperclip');
+    if (w.wire < 300 && w.funds >= w.wireCost) click('btnBuyWire');
+    if (w.autoClipperFlag === 1 && w.funds >= w.clipperCost + 30) click('btnMakeClipper');
+    if (w.unsoldClips > 300 && w.margin > 0.02) click('btnLowerPrice'); else if (w.unsoldClips < 50) click('btnRaisePrice');
     advance(100);
   }
 }
+const clickIn = doc => id => { const e = doc.getElementById(id); if (e && !e.disabled) e.click(); };
 const snapshot = w => { const o = {}; for (const k of Object.keys(w)) { const v = w[k]; if (typeof v === 'number') o[k] = v; } return o; };
 
 const a = light.createGame({ seed });
-drive(a.w, a.advance);
+drive(a.w, clickIn(a.w.document), a.advance);
 const b = full.createGame({ dir: light.GAME_DIR, seed });
-drive(b.w, b.advance);
+drive(b.w, clickIn(b.w.document), b.advance);
 const sa = snapshot(a.w), sb = snapshot(b.w);
 const keys = Object.keys(sb).filter(k => k in sa);
 const diffs = keys.filter(k => !Object.is(sa[k], sb[k]));

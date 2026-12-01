@@ -29,7 +29,9 @@ function createGame({ dir, seed = 1 } = {}) {
   // Virtual clock
   let now = 0, nextId = 1;
   const timers = new Map();
-  w.setInterval = (fn, ms) => { const id = nextId++; ms = Math.max(1, ms | 0); timers.set(id, { fn, ms, due: now + ms, repeat: true }); return id; };
+  // combat.js animates the battle every 16 ms for the whole game; it has no effect before space
+  const isCombat = fn => /UpdateGrid|ClearFrame/.test(String(fn));
+  w.setInterval = (fn, ms) => { const id = nextId++; ms = Math.max(1, ms | 0); timers.set(id, { fn, ms, due: now + ms, repeat: true, combat: ms === 16 && isCombat(fn) }); return id; };
   w.setTimeout = (fn, ms) => { const id = nextId++; ms = Math.max(0, ms | 0); timers.set(id, { fn, ms, due: now + ms, repeat: false }); return id; };
   w.clearInterval = w.clearTimeout = id => timers.delete(id);
   w.Date.now = () => now;
@@ -44,6 +46,13 @@ function createGame({ dir, seed = 1 } = {}) {
     w.eval(fs.readFileSync(path.join(dir, f), 'utf8') + `\n//# sourceURL=${f}`);
   }
 
+  // Inline handlers (onclick="clipClick(1)") are not run by jsdom in this mode: run them as a browser would
+  for (const e of w.document.querySelectorAll('[onclick]')) {
+    const code = e.getAttribute('onclick');
+    e.removeAttribute('onclick');
+    e.addEventListener('click', () => w.eval(code));
+  }
+
   function advance(ms) { // runs the timers due until now+ms, in order
     const end = now + ms;
     for (;;) {
@@ -52,12 +61,30 @@ function createGame({ dir, seed = 1 } = {}) {
       if (!t || t.due > end) break;
       now = t.due;
       if (t.repeat) t.due += t.ms; else timers.delete(tid);
-      if (t.ms === 16 && w.spaceFlag !== 1) continue; // combat animation: no effect before space
+      if (t.ms === 16 && t.combat && w.spaceFlag !== 1) continue; // combat animation: no effect before space
       try { t.fn(); } catch (e) { errors.push(String((e && e.stack) || e).split('\n').slice(0, 2).join(' | ')); }
     }
     now = end;
   }
-  return { w, advance, errors, time: () => now };
+  // Same as advance, but lets pending microtasks (MutationObserver callbacks, promises) run
+  // after each timer, as a browser does between tasks. Needed by scripts that observe the page.
+  async function advanceAsync(ms) {
+    const end = now + ms;
+    for (;;) {
+      let t = null, tid = 0;
+      for (const [id, x] of timers) if (!t || x.due < t.due) { t = x; tid = id; }
+      if (!t || t.due > end) break;
+      now = t.due;
+      if (t.repeat) t.due += t.ms; else timers.delete(tid);
+      if (t.ms === 16 && t.combat && w.spaceFlag !== 1) continue;
+      try { t.fn(now); } catch (e) { errors.push(String((e && e.stack) || e).split('\n').slice(0, 2).join(' | ')); }
+      await null;
+    }
+    now = end;
+  }
+  w.requestAnimationFrame = cb => w.setTimeout(() => cb(now), 16);
+  w.cancelAnimationFrame = id => timers.delete(id);
+  return { w, advance, advanceAsync, errors, time: () => now };
 }
 
 module.exports = { createGame };
