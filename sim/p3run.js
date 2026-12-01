@@ -18,7 +18,7 @@ while (w.milestoneFlag < 15 && w.ticks - start < max) {
   g.advance(10000);
   if (trace && w.ticks - start >= next) {
     next += 30000;
-    console.log(`${((w.ticks - start) / 6000).toFixed(0)}min probes=${f(w.probeCount)} drift=${f(w.drifterCount)} found=${f(w.foundMatter)} avail=${f(w.availableMatter)} clips=${f(w.clips)} unused=${f(w.unusedClips)} trust=${w.probeTrust}/${w.maxTrust} d=${[w.probeSpeed, w.probeNav, w.probeRep, w.probeHaz, w.probeFac, w.probeHarv, w.probeWire, w.probeCombat].join(',')} honor=${f(w.honor)} yomi=${f(w.yomi)} fact=${f(w.factoryLevel)} harv=${f(w.harvesterLevel)} wd=${f(w.wireDroneLevel)}`);
+    console.log(`${((w.ticks - start) / 6000).toFixed(0)}min probes=${f(w.probeCount)} drift=${f(w.drifterCount)} found=${f(w.foundMatter)} avail=${f(w.availableMatter)} clips=${f(w.clips)} unused=${f(w.unusedClips)} trust=${w.probeTrust}/${w.maxTrust} d=${[w.probeSpeed, w.probeNav, w.probeRep, w.probeHaz, w.probeFac, w.probeHarv, w.probeWire, w.probeCombat].join(',')} honor=${f(w.honor)} yomi=${f(w.yomi)} P/M=${w.processors}/${w.memory} gifts=${w.swarmGifts} creat=${f(w.creativity)} ops=${f(w.operations)}`);
   }
 }
 console.log(JSON.stringify(JSON.parse(paramsArg || '{}')), 'phase 3 minutes:', w.milestoneFlag >= 15 ? ((w.ticks - start) / 6000).toFixed(1) : `>${max / 6000}`, 'errors', g.errors.length);

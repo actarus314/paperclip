@@ -48,6 +48,7 @@
     warAt: 1e6,
     exploreAt: 4e32,       // probes from which every point goes to speed and exploration (Zurd: ~400 nonillion)
     yomiKeepSpace: 0,      // yomi kept aside in space (the rest buys probe trust)
+    skipProjects: ['projectButton118', 'projectButton128'],
     cheats: null,          // targeted cheats, off by default: { after: seconds } calls the game's own cheat
                            // function for the one resource a wanted project has been missing that long
   };
@@ -169,7 +170,10 @@
   }
 
   // projects: any affordable wanted project, cheapest in ops first
-  const SKIP = new Set(['projectButton2', 'projectButton219', 'projectButton218', 'projectButton217']);
+  // never wanted: Beg for More Wire (costs trust), Xavier Re-initialization, Limerick (cont.), Quantum
+  // Temporal Reversion; and, by default, the creativity sinks AutoTourney and Strategic Attachment, which
+  // compete with Name the Battles (honor, hence probe trust) for creativity (Zurd: never AutoTourney)
+  const SKIP = new Set(['projectButton2', 'projectButton219', 'projectButton218', 'projectButton217', ...PARAMS.skipProjects]);
   let photonic = 0;
   function wanted(pr) {
     if (SKIP.has(pr.id)) return false;
@@ -305,12 +309,20 @@
       const sl = $('slider');
       const want = String(g.availableMatter <= 0 && g.spaceFlag === 0 ? PARAMS.sliderLate : PARAMS.slider);
       if (sl && sl.value !== want) { sl.value = want; note('slider'); }
-      if (g.boredomFlag === 1 && g.creativity >= g.entertainCost) click('btnEntertainSwarm', 'swarm');
+      // entertaining costs creativity (10,000 more each time): only what wanted projects do not wait for
+      let creatNeed = 0;
+      for (const pr of g.activeProjects || []) if (wanted(pr)) creatNeed = Math.max(creatNeed, creatCost(pr));
+      if (g.boredomFlag === 1 && g.creativity >= g.entertainCost + creatNeed) click('btnEntertainSwarm', 'swarm');
       if (g.disorgFlag === 1 && g.yomi >= g.synchCost) click('btnSynchSwarm', 'swarm');
     }
     if (g.swarmGifts > 0) {
-      const need = Math.max(PARAMS.spaceMemory, Math.ceil(nextAboveCap() / 1000));
-      if (g.memory < need) click('btnAddMem', 'mem'); else click('btnAddProc', 'proc');
+      // before space: memory up to Space Exploration (120,000 ops); then the binding constraint, as in
+      // phase 1: memory only when operations are full and a wanted project does not fit, else processors
+      // (creativity grows with processors, and honor waits for Name the Battles at 225,000 creativity)
+      const full = g.operations >= g.memory * 1000 * PARAMS.opsFull;
+      if (g.spaceFlag === 0 && g.memory < PARAMS.spaceMemory) click('btnAddMem', 'mem');
+      else if (full && nextAboveCap() < Infinity) click('btnAddMem', 'mem');
+      else click('btnAddProc', 'proc');
     }
   }
 

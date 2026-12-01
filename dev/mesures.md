@@ -29,5 +29,10 @@ Repères extérieurs : agent PCIA 1:10:52 IGT (graine fixe, code non publié) ; 
 
 | Date | Conception des sondes | Minutes |
 |---|---|---|
+| 01/12/2026 | + AutoTourney et Strategic Attachment écartés (créativité gardée pour Name the Battles) | 127.5 |
+| 01/12/2026 | + créativité réservée aux projets voulus avant de divertir l'essaim | 129.3 (identique : la créativité partait ailleurs) |
+| 01/12/2026 | + cadeaux de l'essaim aux processeurs dans l'espace (contrainte liante) : honneur, confiance 30 puis 40 | 129.3 |
+| 01/12/2026 | croissance optimale, 8 points de combat | > 180 (réplication 2 : effondrement) |
+| 01/12/2026 | croissance optimale, 6 points de combat | lent (1e12 sondes à 85 min, contre 2.5e13 à 45 min avec 4) |
 | 01/12/2026 | parts fixes, guerre à 4 points de combat (avant le calcul de croissance) | 155.3 |
 | 01/12/2026 | croissance optimale, 0 point de combat | plafonne : ≈ 2e7 sondes, batailles perdues |
