@@ -7,6 +7,7 @@ Seule liste de ce qui reste à faire, à vérifier, à décider ou à surveiller
 | Fichier | Rôle |
 |---|---|
 | `CLAUDE.md` | source : ce qu'est le dépôt, marche de reprise |
+| `README.md`, `LICENSE` | source : présentation publique, licence MIT |
 | `dev/contexte.md` | source : savoir, décisions, état, pièges |
 | `dev/AVANCEMENT.md` | source : ce qui reste |
 | `jeu/recuperer.sh`, `jeu/empreintes.sha256` | source : version du jeu étudiée |
