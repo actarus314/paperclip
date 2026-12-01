@@ -20,10 +20,12 @@
     minMargin: 0.05,       // below this price the market is the limit: buy marketing before more production
     megaVsClipper: 1,      // weight of megaclippers against autoclippers (clips per second per dollar)
     opsFull: 0.98,         // operations at this share of memory count as full
-    memEvery: 4,           // at most this many processors per memory
-    minProc: 8,            // with this many processors, memory grows for the next project even before operations are full
+    memEvery: 1,           // at most this many processors per memory (measured 01/12: 1 beats 4)
+    minProc: 6,            // with this many processors, memory grows for the next project even before operations are full (speedrun rule: 6 processors, then memory)
     opsReserveTourney: 0,  // ops kept aside (thousands) when starting a tournament
     maxPhotonicChips: 10,
+    quantumAboveCap: true, // click the quantum computer even when operations are at the memory cap
+    maxClippers: 1000,     // stop buying autoclippers at this level (speedrunners stop at 75)
     releaseAtOnce: true,   // buy "Release the HypnoDrones" as soon as it is affordable...
     releaseMinClips: 1.5e8, // ...and the clip stock (unusedClips) pays the first factory (100 million) and drones
     invest: true,
@@ -41,9 +43,10 @@
     spaceMemory: 120,      // memory wanted before Space Exploration (120,000 ops)
     batteryForSpace: 1000, // batteries once the matter is gone: Space Exploration needs 10 million stored
     // phase 3 (space): probe design shares of the probe trust, before and after combat matters
-    probeShares: { speed: 1, nav: 1, rep: 5, haz: 5, fac: 1, harv: 1, wire: 1, combat: 0 },
-    probeSharesWar: { speed: 1, nav: 1, rep: 4, haz: 4, fac: 1, harv: 1, wire: 1, combat: 4 },
-    warAt: 1e6,            // drifters above this many: use the war design
+    probeFac: 1, probeHarv: 1, probeWire: 1, // points kept on the matter pipeline
+    probeCombat: 4,        // points on combat once drifters exceed warAt (without them battles are lost and probes stall)
+    warAt: 1e6,
+    exploreAt: 4e32,       // probes from which every point goes to speed and exploration (Zurd: ~400 nonillion)
     yomiKeepSpace: 0,      // yomi kept aside in space (the rest buys probe trust)
     cheats: null,          // targeted cheats, off by default: { after: seconds } calls the game's own cheat
                            // function for the one resource a wanted project has been missing that long
@@ -135,7 +138,7 @@
     const m = bestMargin(p, K);
     if (m < PARAMS.minMargin) { if (g.adCost <= spare) click('btnExpandMarketing', 'marketing'); return; }
     const options = [];
-    if (g.autoClipperFlag === 1) options.push({ id: 'btnMakeClipper', cost: g.clipperCost, gain: g.clipperBoost });
+    if (g.autoClipperFlag === 1 && g.clipmakerLevel < PARAMS.maxClippers) options.push({ id: 'btnMakeClipper', cost: g.clipperCost, gain: g.clipperBoost });
     if (g.megaClipperFlag === 1) options.push({ id: 'btnMakeMegaClipper', cost: g.megaClipperCost, gain: 500 * g.megaClipperBoost * PARAMS.megaVsClipper });
     if (!options.length) return;
     options.sort((a, b) => b.gain / b.cost - a.gain / a.cost);
@@ -192,7 +195,8 @@
   function quantum() {
     if (g.qFlag !== 1 || !g.qChips || !g.qChips[0] || g.qChips[0].active !== 1) return;
     let q = 0; for (const c of g.qChips) if (c.active) q += c.value;
-    if (q > 0 && g.operations < g.memory * 1000) click('btnQcompute', 'quantum');
+    // above the memory cap the gain goes to temporary operations, which fade: still worth a click
+    if (q > 0 && (PARAMS.quantumAboveCap || g.operations < g.memory * 1000)) click('btnQcompute', 'quantum');
   }
 
   const yomiCost = pr => { const m = /([\d,]+) yomi/i.exec(pr.priceTag || ''); return m ? +m[1].replace(/,/g, '') : 0; };
@@ -319,12 +323,24 @@
     // probe trust bought with yomi, max trust with honor
     if (g.yomi - PARAMS.yomiKeepSpace >= g.probeTrustCost && g.probeTrust < g.maxTrust) click('btnIncreaseProbeTrust', 'probe');
     if (g.honor >= g.maxTrustCost) click('btnIncreaseMaxTrust', 'probe');
-    // design: target counts from the shares, moved one point at a time
-    const shares = g.drifterCount > PARAMS.warAt && g.project131 && g.project131.flag === 1 ? PARAMS.probeSharesWar : PARAMS.probeShares;
-    const total = STATS.reduce((a, k) => a + (shares[k] || 0), 0) || 1;
-    const target = {}; let assigned = 0;
-    for (const k of STATS) { target[k] = Math.floor(g.probeTrust * (shares[k] || 0) / total); assigned += target[k]; }
-    for (const k of ['rep', 'haz', 'speed', 'nav', 'harv', 'wire', 'fac', 'combat']) { if (assigned >= g.probeTrust) break; if (shares[k]) { target[k]++; assigned++; } }
+    // design. Found matter is converted at once (harvesters, wire drones and factories keep up with
+    // one point each), so phase 3 is a race of probe growth: per second, replication adds 0.005 x rep
+    // of the probes, hazards remove 1/(3 haz^1.6 + 1) (half after Elliptic Hull Polytopes) and drift
+    // removes 1e-4 x trust^1.2. Replication and hazard share the points that maximize the net growth;
+    // near the end, exploration (speed x nav) takes over.
+    const target = { speed: 1, nav: 1, rep: 0, haz: 0, fac: PARAMS.probeFac, harv: PARAMS.probeHarv, wire: PARAMS.probeWire, combat: 0 };
+    const war = g.drifterCount > PARAMS.warAt && g.project131 && g.project131.flag === 1;
+    if (war) target.combat = PARAMS.probeCombat;
+    let rest = g.probeTrust - STATS.reduce((a, k) => a + target[k], 0);
+    if (g.probeCount >= PARAMS.exploreAt) { // the end: put everything on exploration
+      const half = Math.floor(rest / 2); target.speed += half; target.nav += rest - half; rest = 0;
+      target.rep = 0; target.haz = 0;
+    } else if (rest > 0) {
+      const hull = g.project129 && g.project129.flag === 1 ? 0.5 : 1;
+      let bestH = 0, bestG = -Infinity;
+      for (let h = 0; h <= rest; h++) { const gr = 0.005 * (rest - h) - hull / (3 * Math.pow(h, 1.6) + 1); if (gr > bestG) { bestG = gr; bestH = h; } }
+      target.haz = bestH; target.rep = rest - bestH;
+    }
     for (const k of STATS) if (g[VAR[k]] > target[k]) { click('btnLowerProbe' + BTN(k), 'design'); return; }
     for (const k of STATS) if (g[VAR[k]] < target[k] && (k !== 'combat' || $('btnRaiseProbeCombat'))) { if (click('btnRaiseProbe' + BTN(k), 'design')) return; }
     // launch probes while there are none, or while clips are plenty

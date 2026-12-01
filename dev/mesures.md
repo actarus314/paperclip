@@ -1,0 +1,33 @@
+# Paperclip — mesures
+
+*Maintainer's working notes, in French: benchmark results of the bots in the simulator.*
+
+Étalon : temps de jeu (ticks de 10 ms) jusqu'au message de fin du jeu (`milestoneFlag` 15), dans le simulateur, à graine fixe, sans triche sauf mention. Une ligne par mesure, la plus récente en tête de chaque tableau ; le code mesuré est le commit cité.
+
+## Parties complètes
+
+| Date | Bot | Graine | Phase 2 | Espace | Fin | Note |
+|---|---|---|---|---|---|---|
+| 01/12/2026 | `bot/core.js` (cf58a5e) | 1 | 1:41:56 | 2:32:30 | **5:05:02** | 30 actions/s ; avant le clic quantique au-delà du plafond et la règle 6 processeurs |
+| 01/12/2026 | marclitchfield/paperclips-auto (2019) | 1 | 4:28:40 | 4:55:39 | 6:09:46 | |
+| 01/12/2026 | paperclips-pilot 1.0.3 | 1 | — | — | — | arrêté à 1 h de jeu (1.85e8 trombones, phase 1) : sous jsdom, ≈ 1 h de calcul par heure de jeu |
+
+Repères extérieurs : agent PCIA 1:10:52 IGT (graine fixe, code non publié) ; record humain christopho 1:33:42 IGT ; `dev/etudes/ressources-du-jeu.md`.
+
+## Phase 1 seule (minutes jusqu'à « Release the HypnoDrones »), graines 1 / 2
+
+| Date | Réglage essayé (le reste par défaut du moment) | Minutes |
+|---|---|---|
+| 01/12/2026 | `minProc` 6, `memEvery` 1 (devenu défaut) | 73.7 / 76.7 |
+| 01/12/2026 | `maxClippers` 75 | 173 / 74.7 |
+| 01/12/2026 | `investFrom` 0.5 | 78.8 / 91.2 |
+| 01/12/2026 | `aps` 0 (actions illimitées) | 85.8 / > 180 |
+| 01/12/2026 | défaut (clic quantique au-delà du plafond) | 78.8 / 91.2 |
+| 01/12/2026 | `quantumAboveCap` false | 102 / > 180 |
+
+## Phase 3 seule, depuis l'instantané `snap-space-s1` (espace atteint à 115 min)
+
+| Date | Conception des sondes | Minutes |
+|---|---|---|
+| 01/12/2026 | parts fixes, guerre à 4 points de combat (avant le calcul de croissance) | 155.3 |
+| 01/12/2026 | croissance optimale, 0 point de combat | plafonne : ≈ 2e7 sondes, batailles perdues |

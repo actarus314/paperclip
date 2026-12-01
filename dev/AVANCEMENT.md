@@ -17,10 +17,11 @@ Seule liste de ce qui reste à faire, à vérifier, à décider ou à surveiller
 | `dev/AVANCEMENT-clos.md` | archive : lignes closes du registre |
 | `dev/lots/` | détail : cahiers des lots |
 | `dev/etudes/` | détail : études (ressources du jeu) |
+| `dev/mesures.md` | preuve : temps mesurés des bots au simulateur |
 | `dev/contexte.md` | source : savoir, décisions, état, pièges |
 | `dev/AVANCEMENT.md` | source : ce qui reste |
 | `game/fetch.sh`, `game/checksums.sha256` | source : version du jeu étudiée |
-| `sim/` | source : simulateur, contrôle de parité, banc des bots (`run-bot.js`, `run-pilot.js`), trace (`trace.js`), recherche de réglages (`tune.js`) |
+| `sim/` | source : simulateur, contrôle de parité, banc des bots (`run-bot.js`, `run-pilot.js`), trace (`trace.js`), recherche de réglages (`tune.js`), chronos de phase (`p1time.js`, `p3run.js`), instantanés (`snapshot.js`), anticipation par simulation (`run-mpc.js`) |
 | `bot/` | source : le pilote (`core.js`) |
 
 ## Lignes
@@ -28,7 +29,7 @@ Seule liste de ce qui reste à faire, à vérifier, à décider ou à surveiller
 | ID | Prio | Nature | Ligne | Exécutant | Lot | Statut |
 |---|---|---|---|---|---|---|
 | PC-1 | P2 | outillage | Dépôt GitHub public actarus314/paperclip (licence MIT, SHA-1) et ses réglages, puis outils de passation (`passation.sh`, `passation.conf`, journal des versions) | Claude ; Romain pour la passkey | — | ouvert : dépôt créé et réglé le 01/12, vérifié par l'API (alertes de vulnérabilité et de logiciel malveillant, CodeQL, signalement privé, Renovate, règle « Protect main » contre suppression et poussée forcée, description et sujets en anglais) ; restent les outils de passation |
-| PC-2 | P1 | mesure | Temps de référence des bots existants (paperclips-pilot, marclitchfield/paperclips-auto) : les faire tourner tels quels, en ticks jusqu'à la fin | Claude | — | ouvert |
+| PC-2 | P1 | mesure | Temps de référence des bots existants (paperclips-pilot, marclitchfield/paperclips-auto) : les faire tourner tels quels, en ticks jusqu'à la fin | Claude | — | fait 01/12/2026 : marclitchfield 6:09:46 (graine 1) ; paperclips-pilot arrêté à 1 h de jeu, trop lent sous jsdom (`dev/mesures.md`) |
 | PC-3 | P1 | simulateur | Parité jsdom / page factice au-delà de la phase 1 (projets, investissements, essaim, sondes, combat), à graine fixe | Claude | — | ouvert |
 | PC-4 | P1 | bot | Modules exacts de la phase 1 en Conseil : prix de vente optimal, fil, quantique, tournois (choix au dernier moment), investissements | Claude | — | ouvert |
 | PC-5 | P2 | bot | Passage de ces modules en Auto, mesurés dans le simulateur | Claude | — | ouvert |
@@ -48,3 +49,8 @@ Seule liste de ce qui reste à faire, à vérifier, à décider ou à surveiller
 | PC-19 | P2 | stratégie | Idées du TAS de Hoffmann (chaînes de projets parallèles, échelle processeurs/mémoire, solveur de tournoi, assistants à fréquences distinctes) reprises comme idées seulement : dépôt sans licence, rien n'est copié | Claude | — | ouvert |
 | PC-20 | V | veille | Cible chiffrée : agent PCIA 1:10:52 IGT (hasard à graine fixe, code non publié) ; record humain christopho 1:33:42 IGT ; à comparer à nos mesures en ticks | Claude | — | veille |
 | PC-21 | P3 | conseil | Graphe de déblocage des projets (sleepymurph, licence CC BY-NC-SA : attribution, pas d'usage commercial) pour le mode Conseil | Claude | — | ouvert |
+| PC-22 | P1 | stratégie | Phase 3 : gagner les batailles pour gagner de l'honneur et monter la confiance maximale des sondes (bloquée à 20) ; points de combat, déclenchement, projets d'honneur (Name the Battles, Monument, Glory, Strategic Attachment) | Claude | — | ouvert : mesures en cours (`dev/mesures.md`) |
+| PC-23 | P2 | simulateur | La phase 3 est lente au simulateur (animation des batailles toutes les 16 ms, ≈ 10 min de calcul par heure de jeu) : chercher un pas plus grand sans changer l'issue des batailles, contrôlé par parité | Claude | — | ouvert |
+| PC-24 | P2 | simulateur | Le saut de l'animation des batailles quand aucune ne tourne (`sim.js`, `sim-jsdom.js`) n'est pas couvert par le contrôle de parité, qui ne joue que le début de partie : parité à contrôler sur une partie entrée dans l'espace | Claude | — | ouvert |
+| PC-25 | P2 | bot | Panneau du script utilisateur (mode Conseil et bascules par module), lot d'interface à part : skill `interface-outil` (captures, contrastes, relecture ciblée) | Claude | — | ouvert |
+| PC-26 | P2 | stratégie | Anticipation par simulation (`sim/run-mpc.js`) : mesurer le gain sur une partie complète, puis la porter dans le navigateur (simulateur léger dans un worker) pour le mode Conseil | Claude | — | ouvert |
