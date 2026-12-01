@@ -9,6 +9,7 @@ Bot de conseil et de clics automatiques pour Universal Paperclips (Frank Lantz, 
 - Code du jeu, mécanismes et formules (prix, demande, fil, tournois, quantique, investissements, sondes) : jeu téléchargé par `game/fetch.sh`, version fixée par `game/checksums.sha256` (01/12) ; vérifié 01/12/2026
 - Bots existants (paperclips-pilot, marclitchfield/paperclips-auto, metanomial, joffrey-bion, masonelmore, mmalahe/upb) : comparatif dans la première réponse de la conversation du 01/12/2026 (projet claude.ai « Paperclips ») ; vérifié 01/12/2026
 - Ressources autour du jeu (routes de speedrun, tableur de JJ, TAS de Hoffmann, agent PCIA, formules teemo.dev, diff 2017 → v3, graphe sleepymurph, communautés) : `dev/etudes/ressources-du-jeu.md` (01/12) ; vérifié 01/12/2026
+- Temps mesurés des bots (étalon, phases, réglages essayés) : `dev/mesures.md` (01/12) ; vérifié 01/12/2026
 - Simulateur hors navigateur, page factice, parité avec jsdom : `sim/sim.js`, `sim/lightdom.js`, `sim/parity.js` (01/12) ; vérifié 01/12/2026
 
 ## Décisions
@@ -24,10 +25,17 @@ Bot de conseil et de clics automatiques pour Universal Paperclips (Frank Lantz, 
 
 ## État
 
-- Simulateur : tourne la partie à ≈ 190× le temps réel (120 s de jeu en ≈ 0,6 s), hasard à graine fixe, parité exacte avec jsdom sur 274 variables numériques après 300 s de jeu (graine 7, conduite de début de partie). Parité non vérifiée au-delà de la phase 1 (projets, essaim, sondes, combat).
-- Bot : rien d'écrit.
+- Simulateur : ≈ 190× le temps réel en phases 1-2, bien moins dans l'espace (animation des batailles) ; hasard à graine fixe ; parité exacte avec jsdom (274 variables, 139 textes affichés, 300 s, conduite par les boutons). Instantanés de partie par la sauvegarde du jeu (`sim/snapshot.js`), fidèles à quelques compteurs près.
+- Bot (`bot/core.js`, script utilisateur `bot/paperclip.user.js` construit par `bot/build.js`, Alt+P) : finit la partie sans triche, 30 actions/s : 4:11 (graine 2), 4:43 (graine 1) ; marclitchfield 6:09. Panneau et mode Conseil : pas encore (PC-25). Jamais essayé dans un vrai navigateur (PC-27).
+- Intégration continue : parité, script à jour, essai du bot 30 min ; veille hebdomadaire du jeu en ligne.
 
 ## Pièges
+
+- Phase 2 : seules les usines font des trombones, et les trombones paient tout : la première usine (100 millions) avant tout achat, sinon la partie se fige ; sans fermes, rien ne produit.
+- Boutons d'achat groupé (×10, ×100, ×1000) : ils achètent tant que les trombones le permettent, sans réserve, et les prix groupés affichés peuvent être périmés ; le bot calcule le prix lui-même.
+- L'exploration spatiale coûte 5 octillions de trombones sur les 6 que contient la Terre : toute dépense de phase 2 doit laisser cette réserve.
+- Phase 3 : l'honneur ne s'accumule qu'après « Name the Battles » (225 000 de créativité) ; sans points de combat, les batailles sont perdues et les sondes plafonnent ; une guerre perdue peut tuer toutes les sondes, qui doivent alors être relancées.
+- Phase 1 : le clic sur l'ordinateur quantique rapporte même au plafond de mémoire (opérations temporaires) ; une réserve de trésorerie calquée sur le prochain marketing (exponentiel) bloquait tout investissement.
 
 - Réglages du dépôt GitHub : le relais git de la session les lit mais refuse de les écrire ; ils se font dans le Chrome de Romain, et une règle de dépôt demande sa passkey (01/12/2026).
 
