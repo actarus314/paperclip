@@ -10,6 +10,11 @@ Seule liste de ce qui reste à faire, à vérifier, à décider ou à surveiller
 |---|---|
 | `CLAUDE.md` | source : ce qu'est le dépôt, marche de reprise |
 | `README.md`, `LICENSE` | source : présentation publique, licence MIT |
+| `.gitignore` | source : le jeu et `node_modules/` hors du dépôt |
+| `renovate.json` | source : réglages de Renovate |
+| `passation.conf`, `dev/outils/` | source : configuration et outils de passation (copies de la skill outils-versionnement) |
+| `dev/AVANCEMENT-clos.md` | archive : lignes closes du registre |
+| `dev/lots/` | détail : cahiers des lots |
 | `dev/contexte.md` | source : savoir, décisions, état, pièges |
 | `dev/AVANCEMENT.md` | source : ce qui reste |
 | `game/fetch.sh`, `game/checksums.sha256` | source : version du jeu étudiée |
