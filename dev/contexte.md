@@ -14,6 +14,8 @@ Bot de conseil et de clics automatiques pour Universal Paperclips (Frank Lantz, 
 - 01/12/2026, Romain : les fonctions de triche du jeu sont permises. Usage retenu : déblocage ciblé — le bot joue normalement et ne triche que pour franchir les attentes longues, chaque usage affiché dans le panneau, réglable par module. Les triches servent aussi aux tests (atteindre une phase vite).
 - 01/12/2026, Claude : forme d'exécution dans le navigateur, un script utilisateur Tampermonkey qui lit les variables globales du jeu et clique ses boutons (même forme que Taxe au Giga).
 - 01/12/2026, Claude : le jeu n'est pas redistribué dans le dépôt ; il se télécharge et se contrôle par empreinte, ce qui signale aussi une mise à jour du jeu en ligne.
+- 01/12/2026, Romain : dépôt GitHub public `actarus314/paperclip`, licence MIT, objets git en SHA-1 (SHA-256 en Preview chez GitHub, sans gain ici, `passation.sh` suppose 40 caractères).
+- 01/12/2026, Romain : mises à jour des dépendances par Renovate, pas par Dependabot ; les alertes de vulnérabilité de GitHub restent actives, Renovate s'en sert pour ses demandes de sécurité.
 - 01/12/2026, Claude : étalon fixe de la qualité du pilote = nombre de ticks de jeu jusqu'à la fin, mesuré à graine fixe dans le simulateur, compté séparément avec et sans triche.
 
 ## État

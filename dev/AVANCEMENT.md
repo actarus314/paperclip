@@ -16,7 +16,7 @@ Seule liste de ce qui reste à faire, à vérifier, à décider ou à surveiller
 
 | ID | Prio | Nature | Ligne | Exécutant | Lot | Statut |
 |---|---|---|---|---|---|---|
-| PC-1 | P2 | outillage | Dépôt GitHub public actarus314/paperclip (licence MIT), puis outils de passation (`passation.sh`, `passation.conf`, journal des versions) | Romain crée le dépôt, Claude le reste | — | ouvert : attend le dépôt |
+| PC-1 | P2 | outillage | Dépôt GitHub public actarus314/paperclip (licence MIT, SHA-1), réglages (Renovate, alertes de vulnérabilité, analyse des secrets et du code, protection de `main`), puis outils de passation (`passation.sh`, `passation.conf`, journal des versions) | Romain crée le dépôt, Claude le reste | — | ouvert : attend le dépôt |
 | PC-2 | P1 | mesure | Temps de référence des bots existants (paperclips-pilot, marclitchfield/paperclips-auto) : les faire tourner tels quels, en ticks jusqu'à la fin | Claude | — | ouvert |
 | PC-3 | P1 | simulateur | Parité jsdom / page factice au-delà de la phase 1 (projets, investissements, essaim, sondes, combat), à graine fixe | Claude | — | ouvert |
 | PC-4 | P1 | bot | Modules exacts de la phase 1 en Conseil : prix de vente optimal, fil, quantique, tournois (choix au dernier moment), investissements | Claude | — | ouvert |
