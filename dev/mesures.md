@@ -8,6 +8,9 @@
 
 | Date | Bot | Graine | Phase 2 | Espace | Fin | Note |
 |---|---|---|---|---|---|---|
+| 01/12/2026 | `bot/core.js` (337ee14) | 2 | 1:16:38 | 1:55:07 | **4:11:26** | 30 actions/s |
+| 01/12/2026 | `bot/core.js` (relance des sondes) | 1 | — | — | **4:43** | minute de fin relevée par `/tmp/stuck2.js`, sans les jalons ; à remesurer avec `run-bot.js` |
+| 01/12/2026 | `bot/core.js` (337ee14) | 1 | — | — | bloquée | toutes les sondes mortes au combat et plus aucune relancée (règle des 3 000 lancements) : corrigé, relance quand il n'en reste aucune |
 | 01/12/2026 | `bot/core.js` (cf58a5e) | 1 | 1:41:56 | 2:32:30 | **5:05:02** | 30 actions/s ; avant le clic quantique au-delà du plafond et la règle 6 processeurs |
 | 01/12/2026 | marclitchfield/paperclips-auto (2019) | 1 | 4:28:40 | 4:55:39 | 6:09:46 | |
 | 01/12/2026 | paperclips-pilot 1.0.3 | 1 | — | — | — | arrêté à 1 h de jeu (1.85e8 trombones, phase 1) : sous jsdom, ≈ 1 h de calcul par heure de jeu |

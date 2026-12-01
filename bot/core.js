@@ -357,7 +357,8 @@
     for (const k of STATS) if (g[VAR[k]] > target[k]) { click('btnLowerProbe' + BTN(k), 'design'); return; }
     for (const k of STATS) if (g[VAR[k]] < target[k] && (k !== 'combat' || $('btnRaiseProbeCombat'))) { if (click('btnRaiseProbe' + BTN(k), 'design')) return; }
     // launch the first probes by hand (Zurd: 3,000, more is useless); they then replicate
-    if (g.probeLaunchLevel < PARAMS.launchProbes && g.unusedClips >= g.probeCost * 2) click('btnMakeProbe', 'probe');
+    // and relaunch whenever none is left (a lost war can wipe them out: nothing else would restart them)
+    if ((g.probeLaunchLevel < PARAMS.launchProbes || g.probeCount < 1) && g.unusedClips >= g.probeCost * 2) click('btnMakeProbe', 'probe');
   }
 
   // ---- targeted cheats (decision of 01/12/2026): only the game's own cheat functions, only for the
