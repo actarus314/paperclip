@@ -1,0 +1,51 @@
+# Watch of the online game: downloads it every week and compares it with the studied version
+# (game/checksums.sha256). A change opens one issue labelled "game-changed" (none while one is open):
+# the bot and the simulator must then be checked against the new code. The game has not changed
+# since 03/02/2018 (Last-Modified of main.js), hence a weekly pace.
+name: Game watch
+on:
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare the online game with the studied version
+        id: compare
+        run: |
+          set +e
+          game/fetch.sh > fetch.log 2>&1
+          code=$?
+          cat fetch.log
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          # 0: identical; 2: changed; anything else: the site could not be read (the job fails, no issue)
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit 1; fi
+      - name: Open an issue when the game changed
+        if: steps.compare.outputs.code == '2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          open=$(gh issue list -R "$REPO" --label game-changed --state open --json number --jq length)
+          if [ "$open" -gt 0 ]; then echo "an issue is already open"; exit 0; fi
+          gh label create game-changed -R "$REPO" --color B60205 --description "The online game differs from the studied version" 2>/dev/null || true
+          {
+            echo "The online game differs from the version studied by this repository (\`game/checksums.sha256\`)."
+            echo
+            echo '```'
+            (cd game && sha256sum -c checksums.sha256 2>&1 || true)
+            echo '```'
+            echo
+            echo "Check the simulator (\`npm run parity\`) and the bot against the new code, then update the checksums."
+          } > body.md
+          gh issue create -R "$REPO" --label game-changed --title "The online game changed" --body-file body.md

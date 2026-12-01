@@ -12,6 +12,7 @@ Seule liste de ce qui reste à faire, à vérifier, à décider ou à surveiller
 | `README.md`, `LICENSE` | source : présentation publique, licence MIT |
 | `.gitignore` | source : le jeu et `node_modules/` hors du dépôt |
 | `renovate.json` | source : réglages de Renovate |
+| `.github/workflows/` | source : intégration continue (`tests.yml`) et veille du jeu en ligne (`watch.yml`) |
 | `passation.conf`, `dev/outils/` | source : configuration et outils de passation (copies de la skill outils-versionnement) |
 | `dev/AVANCEMENT-clos.md` | archive : lignes closes du registre |
 | `dev/lots/` | détail : cahiers des lots |
@@ -35,11 +36,11 @@ Seule liste de ce qui reste à faire, à vérifier, à décider ou à surveiller
 | PC-8 | P2 | bot | Triches ciblées : quand le bot triche (attentes longues), affichage de chaque usage, réglage par module | Claude | — | ouvert |
 | PC-9 | P3 | exécution | Partie réelle sans surveillance : onglet visible, ou navigateur dans un conteneur sur une machine toujours allumée | Claude, Romain | — | ouvert |
 | PC-10 | V | veille | Mise à jour du jeu en ligne : `game/fetch.sh` sort en code 2 si une empreinte change | Claude | — | veille |
-| PC-11 | P2 | dépendances | Demande de Renovate jsdom 24 → 31 (sert seulement au contrôle de parité) : la passer avec `npm run parity` vert | Claude | — | ouvert |
+| PC-11 | P2 | dépendances | Demande de Renovate jsdom 24 → 31 (sert seulement au contrôle de parité) : la passer avec `npm run parity` vert | Claude | — | fait 01/12/2026 : jsdom 31.0.1, parité identique (commit fae043f) |
 | PC-12 | P3 | méthode | Règle « dépôt public = tout en anglais sauf `dev/` » écrite seulement dans le `CLAUDE.md` d'awesome-lego et de ce dépôt : la porter dans une skill (passation, paragraphe des dépôts publics, ou audit-depot), dans les sources du dépôt harnais | Claude, Romain publie | — | ouvert : à proposer à Romain |
 | PC-13 | P3 | méthode | Faits d'outil à porter dans `faits-outils.md` de la skill passation : le relais git des sessions dans le nuage refuse toute écriture de réglages d'un dépôt (« Repository settings writes are not permitted through this proxy »), même avec les droits d'administration ; la création d'une règle de dépôt demande la confirmation passkey de Romain | Claude, Romain publie | — | ouvert : avec PC-12 |
-| PC-14 | P2 | outillage | Veille du jeu en ligne, reprise du conseiller Taxe au Giga (`.github/workflows/veille.yml`, `dev/veille/`) : un workflow planifié lance `game/fetch.sh` et ouvre un ticket si une empreinte change ; remplace la surveillance à la main de PC-10 | Claude | — | ouvert |
-| PC-15 | P2 | outillage | Intégration continue, reprise des deux dépôts Taxe au Giga (`tests.yml`) : `npm run parity` et les tests du bot à chaque poussée et demande de fusion | Claude | — | ouvert |
+| PC-14 | P2 | outillage | Veille du jeu en ligne, reprise du conseiller Taxe au Giga (`.github/workflows/veille.yml`, `dev/veille/`) : un workflow planifié lance `game/fetch.sh` et ouvre un ticket si une empreinte change ; remplace la surveillance à la main de PC-10 | Claude | — | fait 01/12/2026 : `.github/workflows/watch.yml`, hebdomadaire, ticket « game-changed » ; premier passage à lancer à la main pour l'éprouver |
+| PC-15 | P2 | outillage | Intégration continue, reprise des deux dépôts Taxe au Giga (`tests.yml`) : `npm run parity` et les tests du bot à chaque poussée et demande de fusion | Claude | — | fait 01/12/2026 : `.github/workflows/tests.yml` (parité 300 s, actionlint, zizmor) ; tests du bot à y ajouter avec le bot |
 | PC-16 | P2 | bot | Forme du script, reprise de Taxe au Giga : poignée `window.__paperclip` (état, `stats()`, journal, fonctions pures exposées aux tests), réglages persistés (`localStorage`) et exportables en profil JSON validé strictement, page d'installation sur GitHub Pages | Claude | — | ouvert |
 | PC-17 | P1 | stratégie | Route de départ du pilote : table de route du WR humain (tableur de JJ) et seuils chiffrés (Zurd, Kragnir), chacun mesuré au simulateur ; détail : `dev/etudes/ressources-du-jeu.md` | Claude | — | ouvert |
 | PC-18 | P2 | simulateur | Oracle indépendant de formules (teemo.dev) confronté ligne à ligne à `main.js` v3, puis tests de non-régression des changements 2017 → v3 (Momentum, `powMod`, Strategic Attachment, Probe Trust, Threnody) | Claude | — | ouvert |

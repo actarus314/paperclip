@@ -1,0 +1,42 @@
+# Simulator checks and workflow lint, on every push to main and on every pull request (Renovate).
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      # The game is not in the repository: download it and check it is the studied version
+      - name: Fetch the game
+        run: game/fetch.sh
+      - name: Install
+        working-directory: sim
+        run: npm ci --ignore-scripts
+      # Same seed, same driving, fake page against jsdom: game variables and displayed text identical
+      - name: Parity with jsdom
+        working-directory: sim
+        run: node parity.js 300 7
+  lint:
+    # actionlint: workflow errors; zizmor: GitHub Actions security issues
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: actionlint
+        run: pipx run --spec actionlint-py==1.7.12.25 actionlint .github/workflows/*.yml
+      - name: zizmor
+        run: pipx run zizmor==1.32.0 --offline .github/workflows/
