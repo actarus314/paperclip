@@ -15,6 +15,7 @@ Seule liste de ce qui reste à faire, à vérifier, à décider ou à surveiller
 | `passation.conf`, `dev/outils/` | source : configuration et outils de passation (copies de la skill outils-versionnement) |
 | `dev/AVANCEMENT-clos.md` | archive : lignes closes du registre |
 | `dev/lots/` | détail : cahiers des lots |
+| `dev/etudes/` | détail : études (ressources du jeu) |
 | `dev/contexte.md` | source : savoir, décisions, état, pièges |
 | `dev/AVANCEMENT.md` | source : ce qui reste |
 | `game/fetch.sh`, `game/checksums.sha256` | source : version du jeu étudiée |
@@ -40,3 +41,8 @@ Seule liste de ce qui reste à faire, à vérifier, à décider ou à surveiller
 | PC-14 | P2 | outillage | Veille du jeu en ligne, reprise du conseiller Taxe au Giga (`.github/workflows/veille.yml`, `dev/veille/`) : un workflow planifié lance `game/fetch.sh` et ouvre un ticket si une empreinte change ; remplace la surveillance à la main de PC-10 | Claude | — | ouvert |
 | PC-15 | P2 | outillage | Intégration continue, reprise des deux dépôts Taxe au Giga (`tests.yml`) : `npm run parity` et les tests du bot à chaque poussée et demande de fusion | Claude | — | ouvert |
 | PC-16 | P2 | bot | Forme du script, reprise de Taxe au Giga : poignée `window.__paperclip` (état, `stats()`, journal, fonctions pures exposées aux tests), réglages persistés (`localStorage`) et exportables en profil JSON validé strictement, page d'installation sur GitHub Pages | Claude | — | ouvert |
+| PC-17 | P1 | stratégie | Route de départ du pilote : table de route du WR humain (tableur de JJ) et seuils chiffrés (Zurd, Kragnir), chacun mesuré au simulateur ; détail : `dev/etudes/ressources-du-jeu.md` | Claude | — | ouvert |
+| PC-18 | P2 | simulateur | Oracle indépendant de formules (teemo.dev) confronté ligne à ligne à `main.js` v3, puis tests de non-régression des changements 2017 → v3 (Momentum, `powMod`, Strategic Attachment, Probe Trust, Threnody) | Claude | — | ouvert |
+| PC-19 | P2 | stratégie | Idées du TAS de Hoffmann (chaînes de projets parallèles, échelle processeurs/mémoire, solveur de tournoi, assistants à fréquences distinctes) reprises comme idées seulement : dépôt sans licence, rien n'est copié | Claude | — | ouvert |
+| PC-20 | V | veille | Cible chiffrée : agent PCIA 1:10:52 IGT (hasard à graine fixe, code non publié) ; record humain christopho 1:33:42 IGT ; à comparer à nos mesures en ticks | Claude | — | veille |
+| PC-21 | P3 | conseil | Graphe de déblocage des projets (sleepymurph, licence CC BY-NC-SA : attribution, pas d'usage commercial) pour le mode Conseil | Claude | — | ouvert |

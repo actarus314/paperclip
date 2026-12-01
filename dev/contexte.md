@@ -8,6 +8,7 @@ Bot de conseil et de clics automatiques pour Universal Paperclips (Frank Lantz, 
 
 - Code du jeu, mécanismes et formules (prix, demande, fil, tournois, quantique, investissements, sondes) : jeu téléchargé par `game/fetch.sh`, version fixée par `game/checksums.sha256` (01/12) ; vérifié 01/12/2026
 - Bots existants (paperclips-pilot, marclitchfield/paperclips-auto, metanomial, joffrey-bion, masonelmore, mmalahe/upb) : comparatif dans la première réponse de la conversation du 01/12/2026 (projet claude.ai « Paperclips ») ; vérifié 01/12/2026
+- Ressources autour du jeu (routes de speedrun, tableur de JJ, TAS de Hoffmann, agent PCIA, formules teemo.dev, diff 2017 → v3, graphe sleepymurph, communautés) : `dev/etudes/ressources-du-jeu.md` (01/12) ; vérifié 01/12/2026
 - Simulateur hors navigateur, page factice, parité avec jsdom : `sim/sim.js`, `sim/lightdom.js`, `sim/parity.js` (01/12) ; vérifié 01/12/2026
 
 ## Décisions
