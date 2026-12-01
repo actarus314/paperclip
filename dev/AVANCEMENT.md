@@ -24,5 +24,5 @@ Seule liste de ce qui reste à faire, à vérifier, à décider ou à surveiller
 | PC-6 | P2 | bot | Phase 1 heuristique : ordre des projets, processeurs/mémoire, marketing, clippers | Claude | — | ouvert |
 | PC-7 | P2 | bot | Phases 2 et 3 : drones, usines, énergie, essaim, sondes, combat, fin | Claude | — | ouvert |
 | PC-8 | P2 | bot | Triches ciblées : quand le bot triche (attentes longues), affichage de chaque usage, réglage par module | Claude | — | ouvert |
-| PC-9 | P3 | exécution | Partie réelle sans surveillance : onglet visible, ou conteneur Chromium + noVNC du NUC (celui de Taxe au Giga) | Claude, Romain | — | ouvert |
+| PC-9 | P3 | exécution | Partie réelle sans surveillance : onglet visible, ou navigateur dans un conteneur sur une machine toujours allumée | Claude, Romain | — | ouvert |
 | PC-10 | V | veille | Mise à jour du jeu en ligne : `jeu/recuperer.sh` sort en code 2 si une empreinte change | Claude | — | veille |
