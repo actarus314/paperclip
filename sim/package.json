@@ -1,0 +1,13 @@
+{
+  "name": "paperclips-sim",
+  "version": "1.0.0",
+  "description": "Simulateur hors navigateur de Universal Paperclips",
+  "scripts": {
+    "parite": "node parite.js 300 7",
+    "essai": "node sim.js 120"
+  },
+  "dependencies": {
+    "jsdom": "^24.1.3"
+  },
+  "private": true
+}
