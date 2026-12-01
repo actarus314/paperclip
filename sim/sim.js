@@ -58,7 +58,8 @@ function createGame({ dir = GAME_DIR, seed = 1, save = null } = {}) {
       if (!t || t.due > end) break;
       now = t.due;
       if (t.repeat) t.due += t.ms; else timers.delete(tid);
-      if (t.ms === 16 && ctx.spaceFlag !== 1) continue; // combat animation (combat.js): no effect before space
+      // combat animation (combat.js, every 16 ms): no effect on the game before space, nor while no battle runs
+      if (t.ms === 16 && (ctx.spaceFlag !== 1 || !(ctx.battles && ctx.battles.length))) continue;
       try { t.fn(); } catch (e) { errors.push(String((e && e.stack) || e).split('\n').slice(0, 2).join(' | ')); }
     }
     now = end;

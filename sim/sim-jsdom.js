@@ -61,7 +61,7 @@ function createGame({ dir, seed = 1 } = {}) {
       if (!t || t.due > end) break;
       now = t.due;
       if (t.repeat) t.due += t.ms; else timers.delete(tid);
-      if (t.ms === 16 && t.combat && w.spaceFlag !== 1) continue; // combat animation: no effect before space
+      if (t.ms === 16 && t.combat && (w.spaceFlag !== 1 || !(w.battles && w.battles.length))) continue; // combat animation: no effect before space nor without a battle
       try { t.fn(); } catch (e) { errors.push(String((e && e.stack) || e).split('\n').slice(0, 2).join(' | ')); }
     }
     now = end;
@@ -76,7 +76,7 @@ function createGame({ dir, seed = 1 } = {}) {
       if (!t || t.due > end) break;
       now = t.due;
       if (t.repeat) t.due += t.ms; else timers.delete(tid);
-      if (t.ms === 16 && t.combat && w.spaceFlag !== 1) continue;
+      if (t.ms === 16 && t.combat && (w.spaceFlag !== 1 || !(w.battles && w.battles.length))) continue;
       try { t.fn(now); } catch (e) { errors.push(String((e && e.stack) || e).split('\n').slice(0, 2).join(' | ')); }
       await null;
     }

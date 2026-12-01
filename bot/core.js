@@ -24,14 +24,29 @@
     minProc: 8,            // with this many processors, memory grows for the next project even before operations are full
     opsReserveTourney: 0,  // ops kept aside (thousands) when starting a tournament
     maxPhotonicChips: 10,
-    releaseAtOnce: true,   // buy "Release the HypnoDrones" as soon as it is affordable
+    releaseAtOnce: true,   // buy "Release the HypnoDrones" as soon as it is affordable...
+    releaseMinClips: 1.5e8, // ...and the clip stock (unusedClips) pays the first factory (100 million) and drones
     invest: true,
     investRisk: 'hi',      // investStrat option: low, med, hi
     investFrom: 0.52,      // deposit only once the expected gain per trade (stockGainThreshold) reaches this
     investKeep: 2,         // keep this many purchases of the next machine or marketing in funds
     investUpgradeShare: 0.5, // spend at most this share of spare yomi on investment-engine upgrades
     yomiBuffer: 2000,      // tournaments run until yomi covers the wanted projects plus this
-    cheats: {},            // e.g. { trust: true } — none by default
+    // phase 2 (Earth): unusedClips pay for drones (matter -> wire), factories (wire -> clips) and power
+    slider: 100,           // swarm slider: 0 = all work (x2 production, no gifts), 200 = all think (gifts)
+    sliderLate: 150,       // slider once the Earth's matter is gone (only gifts matter then)
+    powerMargin: 0.1,      // keep farm supply this share above power demand
+    droneRatio: 1.3,       // keep harvesters and wire drones within this ratio (1.5 disorganizes the swarm)
+    wireStockSeconds: 2,   // buy a factory while the wire stock covers this many seconds of factories
+    spaceMemory: 120,      // memory wanted before Space Exploration (120,000 ops)
+    batteryForSpace: 1000, // batteries once the matter is gone: Space Exploration needs 10 million stored
+    // phase 3 (space): probe design shares of the probe trust, before and after combat matters
+    probeShares: { speed: 1, nav: 1, rep: 5, haz: 5, fac: 1, harv: 1, wire: 1, combat: 0 },
+    probeSharesWar: { speed: 1, nav: 1, rep: 4, haz: 4, fac: 1, harv: 1, wire: 1, combat: 4 },
+    warAt: 1e6,            // drifters above this many: use the war design
+    yomiKeepSpace: 0,      // yomi kept aside in space (the rest buys probe trust)
+    cheats: null,          // targeted cheats, off by default: { after: seconds } calls the game's own cheat
+                           // function for the one resource a wanted project has been missing that long
   };
   const PARAMS = Object.assign({}, DEFAULTS, window.__paperclipParams || {});
 
@@ -156,7 +171,7 @@
   function wanted(pr) {
     if (SKIP.has(pr.id)) return false;
     if (pr.id === 'projectButton51') return photonic < PARAMS.maxPhotonicChips;
-    if (pr.id === 'projectButton35') return PARAMS.releaseAtOnce;
+    if (pr.id === 'projectButton35') return PARAMS.releaseAtOnce && g.unusedClips >= PARAMS.releaseMinClips;
     if (pr.id === 'projectButton147' || pr.id === 'projectButton148') return pr.id === 'projectButton148'; // reject the offer: the game ends
     return true;
   }
@@ -201,7 +216,8 @@
     const dollars = (g.activeProjects || []).filter(pr => wanted(pr) && dollarCost(pr) > 0).map(dollarCost);
     const goal = dollars.length ? Math.min(...dollars) : 0;
     if (goal && g.funds < goal && g.funds + g.bankroll >= goal) { click('btnWithdraw', 'invest'); return; }
-    const keep = PARAMS.investKeep * Math.max(g.adCost, g.megaClipperFlag === 1 ? g.megaClipperCost : g.clipperCost) + g.wireCost * PARAMS.wireReserve;
+    // keep only what the next machines and wire need; marketing waits for the bank like the rest
+    const keep = PARAMS.investKeep * (g.megaClipperFlag === 1 ? g.megaClipperCost : g.clipperCost) + g.wireCost * PARAMS.wireReserve;
     if ((g.stockGainThreshold >= PARAMS.investFrom || g.portTotal < 10000) && g.funds - keep > 1000 && !(goal && g.funds + g.bankroll >= goal)) click('btnInvest', 'invest');
   }
 
@@ -226,6 +242,123 @@
     if ((yomiShort() > 0 || (full && nextAboveCap() === Infinity)) && !waiting && g.operations >= g.tourneyCost + PARAMS.opsReserveTourney * 1000) click('btnNewTournament', 'tourney');
   }
 
+  // ---- phase 2: Earth ----
+  // Buy with unusedClips: power first (production stops without it), then the bottleneck of the
+  // chain harvesters -> wire drones -> factories, keeping the two drone kinds close to each other.
+  // bulk buttons (x10, x100, x1000) buy as many as the clips allow, ignoring any reserve, and the game's
+  // displayed bulk prices can be stale: the bot computes the bulk price itself from the game's cost formula
+  // the next unit costs the game's current price; the following ones follow its formula
+  const bulkCost = (cur, level, n, exp, mult) => { let c = cur; for (let k = 2; k <= n; k++) c += Math.pow(level + k, exp) * mult; return c; };
+  // Space Exploration costs 5 octillion clips out of the 6 octillion the Earth holds: what is spent
+  // must leave enough clips once the remaining matter, acquired matter and wire are made into clips
+  const spaceReserve = () => Math.max(0, 5e27 - (g.availableMatter + g.acquiredMatter + g.wire));
+  const earthMoney = () => g.unusedClips - (g.factoryLevel === 0 ? g.factoryCost : 0) - spaceReserve();
+  function buyBulk(kind, cur, level, exp, mult, sizes) { // sizes: [[n, buttonId], ...] largest first
+    const money = earthMoney();
+    for (const [n, id] of sizes) if ($(id) && money >= bulkCost(cur, level, n, exp, mult)) return click(id, kind);
+    return false;
+  }
+  const buyHarv = () => buyBulk('drone', g.harvesterCost, g.harvesterLevel, 2.25, 1e6, [[1000, 'btnHarvesterx1000'], [100, 'btnHarvesterx100'], [10, 'btnHarvesterx10'], [1, 'btnMakeHarvester']]);
+  const buyWireDrone = () => buyBulk('drone', g.wireDroneCost, g.wireDroneLevel, 2.25, 1e6, [[1000, 'btnWireDronex1000'], [100, 'btnWireDronex100'], [10, 'btnWireDronex10'], [1, 'btnMakeWireDrone']]);
+  const buyFarm = () => buyBulk('farm', g.farmCost, g.farmLevel, 2.78, 1e8, [[100, 'btnFarmx100'], [10, 'btnFarmx10'], [1, 'btnMakeFarm']]);
+  const buyBattery = () => buyBulk('battery', g.batteryCost, g.batteryLevel, 2.54, 1e7, [[100, 'btnBatteryx100'], [10, 'btnBatteryx10'], [1, 'btnMakeBattery']]);
+  const powerOn = () => !!(g.project127 && g.project127.flag === 1); // Power Grid
+  function earth() {
+    if (g.humanFlag !== 0 || g.spaceFlag !== 0) return;
+    const supply = g.farmLevel * g.farmRate / 100;
+    const demand = (g.harvesterLevel + g.wireDroneLevel) * g.dronePowerRate / 100 + g.factoryLevel * g.factoryPowerRate / 100;
+    // without power nothing produces: when supply would not cover the machines plus one more drone,
+    // the clips go to farms, and nothing else is bought until a farm is affordable
+    const nextDemand = demand + 2 * g.dronePowerRate / 100;
+    if (powerOn() && supply < nextDemand * (1 + PARAMS.powerMargin)) { buyFarm(); return; }
+    if (g.availableMatter <= 0) {
+      if (powerOn() && g.batteryLevel < PARAMS.batteryForSpace) {
+        buyBattery();
+      }
+      return;
+    }
+    // only factories make clips in phase 2, and clips pay for everything: the first factory comes first
+    if (g.factoryLevel === 0) {
+      if (g.factoryFlag === 1 && g.unusedClips >= g.factoryCost) click('btnMakeFactory', 'factory');
+      if (g.unusedClips < g.factoryCost + g.harvesterCost + g.wireDroneCost) return; // keep the clips for it
+    }
+    // factories consume wire: buy one while the wire stock covers wireStockSeconds of their use
+    const factoryUse = Math.max(1, g.powMod) * g.factoryLevel * g.factoryRate * 100;
+    if (g.factoryFlag === 1 && (g.factoryLevel === 0 || g.wire > factoryUse * PARAMS.wireStockSeconds)) {
+      if (earthMoney() >= g.factoryCost) click('btnMakeFactory', 'factory');
+      return; // wire is piling up: factories are the bottleneck, save the clips for the next one
+    }
+    const h = g.harvesterLevel, wd = g.wireDroneLevel;
+    const wantHarv = g.harvesterFlag === 1 && (h + 1) / (wd + 1) < PARAMS.droneRatio && (g.acquiredMatter < 1 || h <= wd);
+    if (wantHarv) buyHarv();
+    else if (g.wireDroneFlag === 1 && (wd + 1) / (h + 1) < PARAMS.droneRatio) buyWireDrone();
+  }
+
+  // the swarm: slider, boredom (creativity) and disorganization (yomi); gifts go to memory, then processors
+  function swarm() {
+    if (g.humanFlag !== 0) return;
+    if (g.swarmFlag === 1) {
+      const sl = $('slider');
+      const want = String(g.availableMatter <= 0 && g.spaceFlag === 0 ? PARAMS.sliderLate : PARAMS.slider);
+      if (sl && sl.value !== want) { sl.value = want; note('slider'); }
+      if (g.boredomFlag === 1 && g.creativity >= g.entertainCost) click('btnEntertainSwarm', 'swarm');
+      if (g.disorgFlag === 1 && g.yomi >= g.synchCost) click('btnSynchSwarm', 'swarm');
+    }
+    if (g.swarmGifts > 0) {
+      const need = Math.max(PARAMS.spaceMemory, Math.ceil(nextAboveCap() / 1000));
+      if (g.memory < need) click('btnAddMem', 'mem'); else click('btnAddProc', 'proc');
+    }
+  }
+
+  // ---- phase 3: space ----
+  const STATS = ['speed', 'nav', 'rep', 'haz', 'fac', 'harv', 'wire', 'combat'];
+  const VAR = { speed: 'probeSpeed', nav: 'probeNav', rep: 'probeRep', haz: 'probeHaz', fac: 'probeFac', harv: 'probeHarv', wire: 'probeWire', combat: 'probeCombat' };
+  const BTN = s => s[0].toUpperCase() + s.slice(1);
+  function space() {
+    if (g.spaceFlag !== 1) return;
+    // probe trust bought with yomi, max trust with honor
+    if (g.yomi - PARAMS.yomiKeepSpace >= g.probeTrustCost && g.probeTrust < g.maxTrust) click('btnIncreaseProbeTrust', 'probe');
+    if (g.honor >= g.maxTrustCost) click('btnIncreaseMaxTrust', 'probe');
+    // design: target counts from the shares, moved one point at a time
+    const shares = g.drifterCount > PARAMS.warAt && g.project131 && g.project131.flag === 1 ? PARAMS.probeSharesWar : PARAMS.probeShares;
+    const total = STATS.reduce((a, k) => a + (shares[k] || 0), 0) || 1;
+    const target = {}; let assigned = 0;
+    for (const k of STATS) { target[k] = Math.floor(g.probeTrust * (shares[k] || 0) / total); assigned += target[k]; }
+    for (const k of ['rep', 'haz', 'speed', 'nav', 'harv', 'wire', 'fac', 'combat']) { if (assigned >= g.probeTrust) break; if (shares[k]) { target[k]++; assigned++; } }
+    for (const k of STATS) if (g[VAR[k]] > target[k]) { click('btnLowerProbe' + BTN(k), 'design'); return; }
+    for (const k of STATS) if (g[VAR[k]] < target[k] && (k !== 'combat' || $('btnRaiseProbeCombat'))) { if (click('btnRaiseProbe' + BTN(k), 'design')) return; }
+    // launch probes while there are none, or while clips are plenty
+    if (g.probeCount < 1 && g.unusedClips >= g.probeCost) click('btnMakeProbe', 'probe');
+  }
+
+  // ---- targeted cheats (decision of 01/12/2026): only the game's own cheat functions, only for the
+  // one resource a wanted project has waited for longer than cheats.after seconds; every use counted
+  const waitingSince = {};
+  stats.cheats = {};
+  function cheats() {
+    if (!PARAMS.cheats) return;
+    const after = (PARAMS.cheats.after || 60) * 100; // in ticks
+    const missing = [];
+    for (const pr of g.activeProjects || []) {
+      if (!wanted(pr) || pr.cost()) continue;
+      const need = [];
+      if (opsCost(pr) > g.operations) need.push(opsCost(pr) > g.memory * 1000 ? null : 'ops');
+      if (yomiCost(pr) > g.yomi) need.push('yomi');
+      if (creatCost(pr) > g.creativity) need.push('creat');
+      if (/Trust\)|Trust,|\d+ Trust/i.test(pr.priceTag || '') || pr.id === 'projectButton35') need.push('trust');
+      if (need.length === 1 && need[0]) missing.push(need[0]);
+    }
+    for (const r of ['ops', 'yomi', 'creat', 'trust']) {
+      if (!missing.includes(r)) { delete waitingSince[r]; continue; }
+      if (waitingSince[r] === undefined) waitingSince[r] = g.ticks;
+      if (g.ticks - waitingSince[r] >= after) {
+        const fn = { ops: 'cheatOps', yomi: 'cheatYomi', creat: 'cheatCreat', trust: 'cheatTrust' }[r];
+        if (typeof g[fn] === 'function') { g[fn](); stats.cheats[r] = (stats.cheats[r] || 0) + 1; log('cheat ' + r); }
+        waitingSince[r] = g.ticks;
+      }
+    }
+  }
+
   function stages() {
     const s = stats.stages;
     if (!('phase2' in s) && g.humanFlag === 0) { s.phase2 = g.ticks; log('phase 2'); }
@@ -233,7 +366,7 @@
     if (!('end' in s) && g.milestoneFlag >= 15) { s.end = g.ticks; log('end'); }
   }
 
-  const MODULES = { projects, tournaments, investments, quantum, compute, pricing, wire, production, manual };
+  const MODULES = { cheats, projects, tournaments, investments, quantum, compute, pricing, wire, production, manual, earth, swarm, space };
   const modes = Object.fromEntries(Object.keys(MODULES).map(k => [k, 'auto']));
 
   function step() {

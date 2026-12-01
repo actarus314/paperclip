@@ -14,6 +14,15 @@ console.log('t(s)   clips      funds     unsold  wire    mgn  dem   clip mega mk
 for (let s = every; s <= total; s += every) {
   game.advance(every * 1000);
   const st = w.__paperclip ? w.__paperclip.stats() : { actions: 0 };
+  if (w.humanFlag === 0 && w.spaceFlag === 0 && s % (every * 3) !== 0) continue;
+  if (w.humanFlag === 0 && w.spaceFlag === 0) {
+    console.log(`${String(s).padStart(5)} EARTH clips=${f(w.clips)} unused=${f(w.unusedClips)} matter=${f(w.availableMatter)} acq=${f(w.acquiredMatter)} wire=${f(w.wire)} harv=${w.harvesterLevel} wd=${w.wireDroneLevel} fact=${w.factoryLevel} farm=${w.farmLevel} batt=${w.batteryLevel} pow=${w.powMod.toFixed(2)} stored=${f(w.storedPower)} gifts=${w.swarmGifts} P/M=${w.processors}/${w.memory} ops=${f(w.operations)} yomi=${f(w.yomi)} creat=${f(w.creativity)} acts=${st.actions}`);
+    continue;
+  }
+  if (w.spaceFlag === 1) {
+    console.log(`${String(s).padStart(5)} SPACE clips=${f(w.clips)} unused=${f(w.unusedClips)} found=${f(w.foundMatter)} avail=${f(w.availableMatter)} probes=${f(w.probeCount)} drifters=${f(w.drifterCount)} trust=${w.probeTrust}/${w.maxTrust} design=${[w.probeSpeed, w.probeNav, w.probeRep, w.probeHaz, w.probeFac, w.probeHarv, w.probeWire, w.probeCombat].join(',')} honor=${f(w.honor)} yomi=${f(w.yomi)} acts=${st.actions}`);
+    continue;
+  }
   console.log([String(s).padStart(5), f(w.clips).padStart(10), f(w.funds, 2).padStart(10), f(w.unsoldClips).padStart(7), f(w.wire).padStart(7),
     w.margin.toFixed(2), f(w.demand, 1).padStart(5), String(w.clipmakerLevel).padStart(4), String(w.megaClipperLevel).padStart(4),
     String(w.marketingLvl).padStart(3), String(w.trust).padStart(5), `${w.processors}/${w.memory}`.padStart(5), f(w.operations).padStart(7),
