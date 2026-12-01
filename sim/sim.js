@@ -1,82 +1,88 @@
-// Simulateur : charge le jeu (copie locale dans ../jeu) dans un contexte vm avec une page
-// factice (domleger.js) et fait tourner ses minuteries sur une horloge virtuelle,
-// aussi vite que le processeur le permet. Hasard à graine fixe : une partie se rejoue à l'identique.
+// Simulator: loads the game (local copy in ../game) in a vm context with a fake page
+// (lightdom.js) and runs its timers on a virtual clock, as fast as the processor allows.
+// Fixed-seed randomness: a game replays identically.
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const { creerDocument } = require('./domleger');
+const { createDocument } = require('./lightdom');
 
 function prng(seed) { // mulberry32
   let a = seed >>> 0;
-  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a;
+  return () => {
+    a = (a + 0x6D2B79F5) >>> 0; let t = a;
     t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 }
 
-const DOSSIER_JEU = path.join(__dirname, '..', 'jeu');
+const GAME_DIR = path.join(__dirname, '..', 'game');
 
-function creerJeu({ dossier = DOSSIER_JEU, graine = 1, sauvegarde = null } = {}) {
-  const html = fs.readFileSync(path.join(dossier, 'index2.html'), 'utf8');
-  const erreurs = [];
-  let maintenant = 0, idSuivant = 1;
-  const minuteries = new Map();
-  const stockage = new Map(Object.entries(sauvegarde || {}));
+function createGame({ dir = GAME_DIR, seed = 1, save = null } = {}) {
+  const html = fs.readFileSync(path.join(dir, 'index2.html'), 'utf8');
+  const errors = [];
+  let now = 0, nextId = 1;
+  const timers = new Map();
+  const storage = new Map(Object.entries(save || {}));
 
   const ctx = {
-    console: { log() {}, warn() {}, error: (...a) => erreurs.push(a.join(' ')) },
-    setInterval: (fn, ms) => { const id = idSuivant++; ms = Math.max(1, ms | 0); minuteries.set(id, { fn, ms, proch: maintenant + ms, rep: true }); return id; },
-    setTimeout: (fn, ms) => { const id = idSuivant++; ms = Math.max(0, ms | 0); minuteries.set(id, { fn, ms, proch: maintenant + ms, rep: false }); return id; },
-    clearInterval: id => minuteries.delete(id), clearTimeout: id => minuteries.delete(id),
-    localStorage: { getItem: k => (stockage.has(k) ? stockage.get(k) : null), setItem: (k, v) => stockage.set(k, String(v)),
-      removeItem: k => stockage.delete(k), clear: () => stockage.clear() },
+    console: { log() {}, warn() {}, error: (...a) => errors.push(a.join(' ')) },
+    setInterval: (fn, ms) => { const id = nextId++; ms = Math.max(1, ms | 0); timers.set(id, { fn, ms, due: now + ms, repeat: true }); return id; },
+    setTimeout: (fn, ms) => { const id = nextId++; ms = Math.max(0, ms | 0); timers.set(id, { fn, ms, due: now + ms, repeat: false }); return id; },
+    clearInterval: id => timers.delete(id), clearTimeout: id => timers.delete(id),
+    localStorage: {
+      getItem: k => (storage.has(k) ? storage.get(k) : null), setItem: (k, v) => storage.set(k, String(v)),
+      removeItem: k => storage.delete(k), clear: () => storage.clear(),
+    },
     Audio: function () { return { play() { return Promise.resolve(); }, pause() {}, addEventListener() {}, load() {} }; },
     gtag() {}, alert() {}, confirm: () => true,
     navigator: { userAgent: 'sim' }, location: { href: 'https://www.decisionproblem.com/paperclips/index2.html', reload() {} },
   };
   vm.createContext(ctx);
   ctx.window = ctx; ctx.self = ctx;
-  const evalJeu = code => vm.runInContext(code, ctx);
-  ctx.document = creerDocument(html, evalJeu, ctx);
-  ctx.__rnd = prng(graine);
-  ctx.__maintenant = () => maintenant;
-  evalJeu('Math.random = __rnd; Date.now = () => __maintenant();');
+  const evalGame = code => vm.runInContext(code, ctx);
+  ctx.document = createDocument(html, evalGame, ctx);
+  ctx.__rnd = prng(seed);
+  ctx.__now = () => now;
+  evalGame('Math.random = __rnd; Date.now = () => __now();');
 
   for (const f of ['combat.js', 'globals.js', 'projects.js', 'main.js']) {
-    vm.runInContext(fs.readFileSync(path.join(dossier, f), 'utf8'), ctx, { filename: f });
+    vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f });
   }
 
-  function avancer(ms) { // exécute les minuteries dues jusqu'à maintenant+ms, dans l'ordre
-    const fin = maintenant + ms;
+  function advance(ms) { // runs the timers due until now+ms, in order
+    const end = now + ms;
     for (;;) {
-      let p = null, pid = 0;
-      for (const [id, m] of minuteries) if (!p || m.proch < p.proch) { p = m; pid = id; }
-      if (!p || p.proch > fin) break;
-      maintenant = p.proch;
-      if (p.rep) p.proch += p.ms; else minuteries.delete(pid);
-      if (p.ms === 16 && ctx.spaceFlag !== 1) continue; // animation du combat (combat.js) : sans effet avant l'espace
-      try { p.fn(); } catch (e) { erreurs.push(String((e && e.stack) || e).split('\n').slice(0, 2).join(' | ')); }
+      let t = null, tid = 0;
+      for (const [id, x] of timers) if (!t || x.due < t.due) { t = x; tid = id; }
+      if (!t || t.due > end) break;
+      now = t.due;
+      if (t.repeat) t.due += t.ms; else timers.delete(tid);
+      if (t.ms === 16 && ctx.spaceFlag !== 1) continue; // combat animation (combat.js): no effect before space
+      try { t.fn(); } catch (e) { errors.push(String((e && e.stack) || e).split('\n').slice(0, 2).join(' | ')); }
     }
-    maintenant = fin;
+    now = end;
   }
   const el = id => ctx.document.getElementById(id);
   return {
-    w: ctx, eval: evalJeu, avancer, erreurs, el,
-    cliquer: id => { const e = el(id); return e ? e.click() : false; },
-    temps: () => maintenant,
-    stockage: () => Object.fromEntries(stockage),
+    w: ctx, eval: evalGame, advance, errors, el,
+    click: id => { const e = el(id); return e ? e.click() : false; },
+    time: () => now,
+    storage: () => Object.fromEntries(storage),
   };
 }
 
-module.exports = { creerJeu, DOSSIER_JEU };
+module.exports = { createGame, GAME_DIR };
 
 if (require.main === module) {
-  const secondes = +(process.argv[2] || 60);
-  const jeu = creerJeu();
+  const seconds = +(process.argv[2] || 60);
+  const game = createGame();
   const t0 = Date.now();
-  for (let s = 0; s < secondes * 10; s++) { jeu.cliquer('btnMakePaperclip'); jeu.avancer(100); }
-  const w = jeu.w;
-  console.log(JSON.stringify({ secondesJeu: secondes, msReelles: Date.now() - t0, ticks: w.ticks,
+  for (let s = 0; s < seconds * 10; s++) { game.click('btnMakePaperclip'); game.advance(100); }
+  const w = game.w;
+  console.log(JSON.stringify({
+    gameSeconds: seconds, realMs: Date.now() - t0, ticks: w.ticks,
     clips: w.clips, funds: +w.funds.toFixed(2), wire: w.wire, unsold: w.unsoldClips,
-    erreurs: [...new Set(jeu.erreurs)].slice(0, 8) }, null, 1));
+    errors: [...new Set(game.errors)].slice(0, 8),
+  }, null, 1));
 }

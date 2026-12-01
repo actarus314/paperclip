@@ -1,5 +1,7 @@
 # Paperclips — registre d'avancement
 
+*Maintainer's working notes, in French: what is left to do, check, decide or watch.*
+
 Seule liste de ce qui reste à faire, à vérifier, à décider ou à surveiller. Une ligne ne disparaît jamais : elle se clôt (`fait`, `abandonné : raison`, `fusionné → ID`). Priorités : P0 sécurité ou perte, P1 fausse un résultat ou une décision, P2 fiabilité, P3 confort, P4 à l'occasion, V veille.
 
 ## Carte des fichiers
@@ -10,14 +12,14 @@ Seule liste de ce qui reste à faire, à vérifier, à décider ou à surveiller
 | `README.md`, `LICENSE` | source : présentation publique, licence MIT |
 | `dev/contexte.md` | source : savoir, décisions, état, pièges |
 | `dev/AVANCEMENT.md` | source : ce qui reste |
-| `jeu/recuperer.sh`, `jeu/empreintes.sha256` | source : version du jeu étudiée |
+| `game/fetch.sh`, `game/checksums.sha256` | source : version du jeu étudiée |
 | `sim/` | source : simulateur et contrôle de parité |
 
 ## Lignes
 
 | ID | Prio | Nature | Ligne | Exécutant | Lot | Statut |
 |---|---|---|---|---|---|---|
-| PC-1 | P2 | outillage | Dépôt GitHub public actarus314/paperclip (licence MIT, SHA-1), réglages (Renovate, alertes de vulnérabilité, analyse des secrets et du code, protection de `main`), puis outils de passation (`passation.sh`, `passation.conf`, journal des versions) | Romain crée le dépôt, Claude le reste | — | ouvert : attend le dépôt |
+| PC-1 | P2 | outillage | Dépôt GitHub public actarus314/paperclip (licence MIT, SHA-1) et ses réglages, puis outils de passation (`passation.sh`, `passation.conf`, journal des versions) | Claude ; Romain pour la passkey | — | ouvert : dépôt créé et réglé le 01/12 (alertes, CodeQL, signalement privé, Renovate, description) ; reste la règle qui protège `main` (attend la confirmation passkey de Romain) et les outils de passation |
 | PC-2 | P1 | mesure | Temps de référence des bots existants (paperclips-pilot, marclitchfield/paperclips-auto) : les faire tourner tels quels, en ticks jusqu'à la fin | Claude | — | ouvert |
 | PC-3 | P1 | simulateur | Parité jsdom / page factice au-delà de la phase 1 (projets, investissements, essaim, sondes, combat), à graine fixe | Claude | — | ouvert |
 | PC-4 | P1 | bot | Modules exacts de la phase 1 en Conseil : prix de vente optimal, fil, quantique, tournois (choix au dernier moment), investissements | Claude | — | ouvert |
@@ -26,4 +28,6 @@ Seule liste de ce qui reste à faire, à vérifier, à décider ou à surveiller
 | PC-7 | P2 | bot | Phases 2 et 3 : drones, usines, énergie, essaim, sondes, combat, fin | Claude | — | ouvert |
 | PC-8 | P2 | bot | Triches ciblées : quand le bot triche (attentes longues), affichage de chaque usage, réglage par module | Claude | — | ouvert |
 | PC-9 | P3 | exécution | Partie réelle sans surveillance : onglet visible, ou navigateur dans un conteneur sur une machine toujours allumée | Claude, Romain | — | ouvert |
-| PC-10 | V | veille | Mise à jour du jeu en ligne : `jeu/recuperer.sh` sort en code 2 si une empreinte change | Claude | — | veille |
+| PC-10 | V | veille | Mise à jour du jeu en ligne : `game/fetch.sh` sort en code 2 si une empreinte change | Claude | — | veille |
+| PC-11 | P2 | dépendances | Demande de Renovate jsdom 24 → 31 (sert seulement au contrôle de parité) : la passer avec `npm run parity` vert | Claude | — | ouvert |
+| PC-12 | P3 | méthode | Règle « dépôt public = tout en anglais sauf `dev/` » écrite seulement dans le `CLAUDE.md` d'awesome-lego et de ce dépôt : la porter dans une skill (passation, paragraphe des dépôts publics, ou audit-depot), dans les sources du dépôt harnais | Claude, Romain publie | — | ouvert : à proposer à Romain |
