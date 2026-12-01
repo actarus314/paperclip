@@ -19,6 +19,12 @@ Journaux bruts, résultats JSON, recherche de réglages (`tune-p1.jsonl`) et ins
 
 Repères extérieurs : agent PCIA 1:10:52 IGT (graine fixe, code non publié) ; record humain christopho 1:33:42 IGT ; `dev/etudes/ressources-du-jeu.md`.
 
+## Débit du simulateur (heures de jeu simulées par minute de calcul, `bot/core.js`, parties de 2 h lancées ensemble)
+
+| Date | Machine | 1 partie | Toutes les parties ensemble |
+|---|---|---|---|
+| 01/12/2026 | session claude.ai (2 cœurs) | 2.1 | 4.1 (2 parties) ; mesuré sur des parties de 1 h, 29 s chacune |
+
 ## Phase 1 seule (minutes jusqu'à « Release the HypnoDrones »), graines 1 / 2
 
 | Date | Réglage essayé (le reste par défaut du moment) | Minutes |

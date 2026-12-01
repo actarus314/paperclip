@@ -22,6 +22,7 @@ Bot de conseil et de clics automatiques pour Universal Paperclips (Frank Lantz, 
 - 01/12/2026, Romain : dépôt public, donc tout en anglais (code, commentaires, noms de fichiers, README, `CLAUDE.md`, messages de commit) sauf `dev/`, en français avec un en-tête anglais, comme actarus314/awesome-lego. Les commits antérieurs, en français, ne sont pas réécrits.
 - 01/12/2026, Romain : mises à jour des dépendances par Renovate, pas par Dependabot ; les alertes de vulnérabilité de GitHub restent actives, Renovate s'en sert pour ses demandes de sécurité.
 - 01/12/2026, Romain : Claude Code (mode projet par coordinateur) lit les skills de claude.ai mais pas la mémoire du compte ni les conversations ; tout ce dont le projet a besoin vit dans le dépôt, la mémoire du projet ou les machines de Romain. Les mesures brutes et les instantanés sont versés dans `dev/mesures/`.
+- 01/12/2026, Romain : les calculs longs et les sessions Claude Code tournent sur le NUC (i9-13900K, 24 cœurs, 32 fils, 62 Go), pas sur le portable (M1 Pro, 10 cœurs), bruyant et en veille sous charge longue ; mise en route : lot N1.
 - 01/12/2026, Claude : étalon fixe de la qualité du pilote = nombre de ticks de jeu jusqu'à la fin, mesuré à graine fixe dans le simulateur, compté séparément avec et sans triche.
 
 ## État
@@ -38,6 +39,7 @@ Bot de conseil et de clics automatiques pour Universal Paperclips (Frank Lantz, 
 - Phase 3 : l'honneur ne s'accumule qu'après « Name the Battles » (225 000 de créativité) ; sans points de combat, les batailles sont perdues et les sondes plafonnent ; une guerre perdue peut tuer toutes les sondes, qui doivent alors être relancées.
 - Phase 1 : le clic sur l'ordinateur quantique rapporte même au plafond de mémoire (opérations temporaires) ; une réserve de trésorerie calquée sur le prochain marketing (exponentiel) bloquait tout investissement.
 
+- Un fil du projet claude.ai lancé sur une machine de Romain (Remote Control) part avec les instructions du projet mais sans ses fichiers de mémoire (doc Claude Code, lue le 01/12/2026) : rien de nécessaire ne doit vivre seulement dans la mémoire du projet.
 - Réglages du dépôt GitHub : le relais git de la session les lit mais refuse de les écrire ; ils se font dans le Chrome de Romain, et une règle de dépôt demande sa passkey (01/12/2026).
 
 - Le jeu lit des éléments de la page comme variables globales (accès nommé du navigateur, par exemple `btnLowerProbeHaz`) : la page factice le reproduit (`sim/lightdom.js`).
