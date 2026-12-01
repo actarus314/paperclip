@@ -20,7 +20,8 @@ Seule liste de ce qui reste à faire, à vérifier, à décider ou à surveiller
 | `dev/contexte.md` | source : savoir, décisions, état, pièges |
 | `dev/AVANCEMENT.md` | source : ce qui reste |
 | `game/fetch.sh`, `game/checksums.sha256` | source : version du jeu étudiée |
-| `sim/` | source : simulateur, contrôle de parité, banc des bots (`run-bot.js`) |
+| `sim/` | source : simulateur, contrôle de parité, banc des bots (`run-bot.js`, `run-pilot.js`), trace (`trace.js`), recherche de réglages (`tune.js`) |
+| `bot/` | source : le pilote (`core.js`) |
 
 ## Lignes
 
