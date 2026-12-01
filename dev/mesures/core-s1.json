@@ -1,0 +1,25 @@
+{
+ "bot": "../bot/core.js",
+ "seed": 1,
+ "finished": true,
+ "stages": {
+  "phase2 (humanFlag 0)": {
+   "ticks": 611600,
+   "gameTime": "1:41:56"
+  },
+  "space (spaceFlag 1)": {
+   "ticks": 915000,
+   "gameTime": "2:32:30"
+  },
+  "end (milestoneFlag 15)": {
+   "ticks": 1830200,
+   "gameTime": "5:05:02"
+  }
+ },
+ "lastTicks": 1830200,
+ "lastGameTime": "5:05:02",
+ "milestoneFlag": 15,
+ "clips": 3e+55,
+ "realSeconds": 1101,
+ "errors": []
+}

@@ -7,7 +7,7 @@ Bot de conseil et de clics automatiques pour Universal Paperclips (Frank Lantz, 
 ## Savoir
 
 - Code du jeu, mécanismes et formules (prix, demande, fil, tournois, quantique, investissements, sondes) : jeu téléchargé par `game/fetch.sh`, version fixée par `game/checksums.sha256` (01/12) ; vérifié 01/12/2026
-- Bots existants (paperclips-pilot, marclitchfield/paperclips-auto, metanomial, joffrey-bion, masonelmore, mmalahe/upb) : comparatif dans la première réponse de la conversation du 01/12/2026 (projet claude.ai « Paperclips ») ; vérifié 01/12/2026
+- Bots existants (paperclips-pilot, marclitchfield/paperclips-auto, metanomial, joffrey-bion, masonelmore, mmalahe/upb) : comparatif et verdicts : `dev/etudes/bots-existants.md` (01/12) ; vérifié 01/12/2026
 - Ressources autour du jeu (routes de speedrun, tableur de JJ, TAS de Hoffmann, agent PCIA, formules teemo.dev, diff 2017 → v3, graphe sleepymurph, communautés) : `dev/etudes/ressources-du-jeu.md` (01/12) ; vérifié 01/12/2026
 - Temps mesurés des bots (étalon, phases, réglages essayés) : `dev/mesures.md` (01/12) ; vérifié 01/12/2026
 - Simulateur hors navigateur, page factice, parité avec jsdom : `sim/sim.js`, `sim/lightdom.js`, `sim/parity.js` (01/12) ; vérifié 01/12/2026
@@ -21,6 +21,7 @@ Bot de conseil et de clics automatiques pour Universal Paperclips (Frank Lantz, 
 - 01/12/2026, Romain : dépôt GitHub public `actarus314/paperclip`, licence MIT, objets git en SHA-1 (SHA-256 en Preview chez GitHub, sans gain ici, `passation.sh` suppose 40 caractères).
 - 01/12/2026, Romain : dépôt public, donc tout en anglais (code, commentaires, noms de fichiers, README, `CLAUDE.md`, messages de commit) sauf `dev/`, en français avec un en-tête anglais, comme actarus314/awesome-lego. Les commits antérieurs, en français, ne sont pas réécrits.
 - 01/12/2026, Romain : mises à jour des dépendances par Renovate, pas par Dependabot ; les alertes de vulnérabilité de GitHub restent actives, Renovate s'en sert pour ses demandes de sécurité.
+- 01/12/2026, Romain : Claude Code (mode projet par coordinateur) lit les skills de claude.ai mais pas la mémoire du compte ni les conversations ; tout ce dont le projet a besoin vit dans le dépôt, la mémoire du projet ou les machines de Romain. Les mesures brutes et les instantanés sont versés dans `dev/mesures/`.
 - 01/12/2026, Claude : étalon fixe de la qualité du pilote = nombre de ticks de jeu jusqu'à la fin, mesuré à graine fixe dans le simulateur, compté séparément avec et sans triche.
 
 ## État

@@ -1,0 +1,35 @@
+[0.5 h] clips=5.637e+5 milestone=5 human=1 space=0 real=20 s
+[1.0 h] clips=1.219e+7 milestone=6 human=1 space=0 real=37 s
+[1.5 h] clips=1.144e+8 milestone=6 human=1 space=0 real=51 s
+[2.0 h] clips=6.386e+14 milestone=8 human=0 space=0 real=76 s
+[2.5 h] clips=6.000e+27 milestone=13 human=0 space=0 real=110 s
+[3.0 h] clips=1.874e+33 milestone=14 human=0 space=1 real=194 s
+[3.5 h] clips=4.036e+38 milestone=14 human=0 space=1 real=406 s
+[4.0 h] clips=9.328e+43 milestone=14 human=0 space=1 real=614 s
+[4.5 h] clips=2.014e+49 milestone=14 human=0 space=1 real=840 s
+[5.0 h] clips=3.966e+54 milestone=14 human=0 space=1 real=1063 s
+{
+ "bot": "../bot/core.js",
+ "seed": 1,
+ "finished": true,
+ "stages": {
+  "phase2 (humanFlag 0)": {
+   "ticks": 611600,
+   "gameTime": "1:41:56"
+  },
+  "space (spaceFlag 1)": {
+   "ticks": 915000,
+   "gameTime": "2:32:30"
+  },
+  "end (milestoneFlag 15)": {
+   "ticks": 1830200,
+   "gameTime": "5:05:02"
+  }
+ },
+ "lastTicks": 1830200,
+ "lastGameTime": "5:05:02",
+ "milestoneFlag": 15,
+ "clips": 3e+55,
+ "realSeconds": 1101,
+ "errors": []
+}

@@ -1,0 +1,37 @@
+[0.5 h] clips=1.547e+5 milestone=5 human=1 space=0 real=24 s
+[1.0 h] clips=4.315e+7 milestone=6 human=1 space=0 real=54 s
+[1.5 h] clips=1.883e+8 milestone=6 human=1 space=0 real=91 s
+[2.0 h] clips=3.659e+8 milestone=6 human=1 space=0 real=129 s
+[2.5 h] clips=5.608e+8 milestone=6 human=1 space=0 real=167 s
+[3.0 h] clips=7.594e+8 milestone=6 human=1 space=0 real=208 s
+[3.5 h] clips=9.580e+8 milestone=6 human=1 space=0 real=248 s
+[4.0 h] clips=1.157e+9 milestone=6 human=1 space=0 real=288 s
+[4.5 h] clips=3.055e+12 milestone=8 human=0 space=0 real=328 s
+[5.0 h] clips=5.017e+27 milestone=14 human=0 space=1 real=406 s
+[5.5 h] clips=1.510e+34 milestone=14 human=0 space=1 real=563 s
+[6.0 h] clips=2.592e+48 milestone=14 human=0 space=1 real=779 s
+{
+ "bot": "/home/claude/ext/marclitchfield_paperclips-auto/paperclips-auto.js",
+ "seed": 1,
+ "finished": true,
+ "stages": {
+  "phase2 (humanFlag 0)": {
+   "ticks": 1612000,
+   "gameTime": "4:28:40"
+  },
+  "space (spaceFlag 1)": {
+   "ticks": 1773900,
+   "gameTime": "4:55:39"
+  },
+  "end (milestoneFlag 15)": {
+   "ticks": 2218600,
+   "gameTime": "6:09:46"
+  }
+ },
+ "lastTicks": 2218600,
+ "lastGameTime": "6:09:46",
+ "milestoneFlag": 15,
+ "clips": 3e+55,
+ "realSeconds": 851,
+ "errors": []
+}

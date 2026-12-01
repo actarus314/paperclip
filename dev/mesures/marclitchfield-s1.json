@@ -1,0 +1,25 @@
+{
+ "bot": "/home/claude/ext/marclitchfield_paperclips-auto/paperclips-auto.js",
+ "seed": 1,
+ "finished": true,
+ "stages": {
+  "phase2 (humanFlag 0)": {
+   "ticks": 1612000,
+   "gameTime": "4:28:40"
+  },
+  "space (spaceFlag 1)": {
+   "ticks": 1773900,
+   "gameTime": "4:55:39"
+  },
+  "end (milestoneFlag 15)": {
+   "ticks": 2218600,
+   "gameTime": "6:09:46"
+  }
+ },
+ "lastTicks": 2218600,
+ "lastGameTime": "6:09:46",
+ "milestoneFlag": 15,
+ "clips": 3e+55,
+ "realSeconds": 851,
+ "errors": []
+}

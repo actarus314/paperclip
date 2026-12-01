@@ -1,0 +1,5 @@
+[0.5 h] clips=4.119e+5 milestone=5 human=1 space=0 real=15 s
+[1.0 h] clips=6.351e+7 milestone=6 human=1 space=0 real=34 s
+[1.5 h] clips=3.428e+18 milestone=10 human=0 space=0 real=65 s
+[2.0 h] clips=6.000e+27 milestone=14 human=0 space=1 real=95 s
+[2.5 h] clips=7.264e+31 milestone=14 human=0 space=1 real=302 s

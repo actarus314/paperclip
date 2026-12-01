@@ -16,8 +16,9 @@ Seule liste de ce qui reste à faire, à vérifier, à décider ou à surveiller
 | `passation.conf`, `dev/outils/` | source : configuration et outils de passation (copies de la skill outils-versionnement) |
 | `dev/AVANCEMENT-clos.md` | archive : lignes closes du registre |
 | `dev/lots/` | détail : cahiers des lots |
-| `dev/etudes/` | détail : études (ressources du jeu) |
+| `dev/etudes/` | détail : études (ressources du jeu, bots existants) |
 | `dev/mesures.md` | preuve : temps mesurés des bots au simulateur |
+| `dev/mesures/` | preuve : journaux bruts, résultats JSON, recherche de réglages, instantanés de partie et script de relevé des mesures |
 | `dev/contexte.md` | source : savoir, décisions, état, pièges |
 | `dev/AVANCEMENT.md` | source : ce qui reste |
 | `game/fetch.sh`, `game/checksums.sha256` | source : version du jeu étudiée |
@@ -55,3 +56,4 @@ Seule liste de ce qui reste à faire, à vérifier, à décider ou à surveiller
 | PC-25 | P2 | bot | Panneau du script utilisateur (mode Conseil et bascules par module), lot d'interface à part : skill `interface-outil` (captures, contrastes, relecture ciblée) | Claude | — | ouvert |
 | PC-26 | P2 | stratégie | Anticipation par simulation (`sim/run-mpc.js`) : mesurer le gain sur une partie complète, puis la porter dans le navigateur (simulateur léger dans un worker) pour le mode Conseil | Claude | — | ouvert |
 | PC-27 | P2 | bot | Essai du script utilisateur dans un vrai navigateur (Tampermonkey, page officielle), sur une page sans sauvegarde de Romain : le jeu sauvegarde dans le navigateur et l'essai écraserait sa partie | Claude, Romain pour l'installation | — | ouvert |
+| PC-28 | P2 | outillage | Passage du projet sous Claude Code : les calculs longs (recherche de réglages, parties multi-graines, anticipation par simulation) y survivent aux réponses, ce que la session claude.ai ne permet pas (2 cœurs, tâches de fond arrêtées après la réponse) ; puis ligne de lancement et cahier de lot | Romain (décision), puis Claude | — | ouvert : décision de Romain attendue, Claude Code sur le NUC (recommandé) ou sur le Mac avec calculs envoyés au NUC |

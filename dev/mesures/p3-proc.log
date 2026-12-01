@@ -1,0 +1,27 @@
+0min probes=1 drift=0 found=6.00e+27 avail=2.14e+21 clips=6.00e+27 unused=1.00e+27 trust=17/20 d=1,1,6,6,1,1,1,0 honor=0 yomi=2.49e+4 P/M=29/150 gifts=0 creat=1920 ops=4.34e+4
+5min probes=3.12e+4 drift=3900 found=6.21e+27 avail=2.13e+26 clips=6.00e+27 unused=1.00e+27 trust=18/20 d=1,1,8,5,1,1,1,0 honor=0 yomi=3.03e+4 P/M=29/150 gifts=0 creat=5100 ops=1.52e+5
+10min probes=2.09e+7 drift=5.86e+6 found=3.06e+29 avail=2.98e+29 clips=7.29e+27 unused=2.28e+27 trust=19/20 d=1,1,5,5,1,1,1,4 honor=0 yomi=3.87e+4 P/M=38/150 gifts=0 creat=1.05e+4 ops=1.54e+5
+15min probes=1.53e+7 drift=4.11e+7 found=2.61e+30 avail=2.03e+30 clips=3.61e+29 unused=3.56e+29 trust=20/20 d=1,1,6,5,1,1,1,4 honor=0 yomi=6.68e+4 P/M=47/167 gifts=0 creat=1.94e+4 ops=1.74e+5
+20min probes=1.20e+7 drift=5.11e+7 found=3.28e+30 avail=9.10e+29 clips=1.47e+30 unused=1.46e+30 trust=20/20 d=1,1,6,5,1,1,1,4 honor=0 yomi=7.86e+4 P/M=75/167 gifts=0 creat=2.98e+4 ops=1.69e+5
+25min probes=9.57e+6 drift=6.09e+7 found=4.03e+30 avail=0 clips=3.16e+30 unused=3.16e+30 trust=20/20 d=1,1,6,5,1,1,1,4 honor=0 yomi=1.64e+5 P/M=103/167 gifts=0 creat=4.41e+4 ops=1.68e+5
+30min probes=8.67e+6 drift=6.73e+7 found=4.54e+30 avail=0 clips=4.54e+30 unused=4.53e+30 trust=20/20 d=1,1,6,5,1,1,1,4 honor=0 yomi=2.32e+5 P/M=124/167 gifts=0 creat=2.78e+4 ops=1.71e+5
+35min probes=1.00e+7 drift=7.46e+7 found=5.10e+30 avail=0 clips=5.10e+30 unused=5.09e+30 trust=20/20 d=1,1,6,5,1,1,1,4 honor=0 yomi=3.04e+5 P/M=152/167 gifts=0 creat=6.99e+4 ops=1.65e+5
+40min probes=1.51e+7 drift=8.48e+7 found=5.80e+30 avail=0 clips=5.80e+30 unused=5.79e+30 trust=20/20 d=1,1,6,5,1,1,1,4 honor=0 yomi=3.60e+5 P/M=180/167 gifts=0 creat=1.27e+5 ops=1.70e+5
+45min probes=9.33e+6 drift=9.20e+7 found=6.62e+30 avail=0 clips=6.62e+30 unused=6.61e+30 trust=20/20 d=1,1,6,5,1,1,1,4 honor=0 yomi=5.41e+5 P/M=208/167 gifts=0 creat=1.99e+4 ops=1.62e+5
+50min probes=1.14e+7 drift=1.01e+8 found=7.27e+30 avail=0 clips=7.27e+30 unused=7.27e+30 trust=20/20 d=1,1,6,5,1,1,1,4 honor=0 yomi=8.18e+5 P/M=236/167 gifts=0 creat=9.88e+4 ops=1.72e+5
+55min probes=1.43e+7 drift=1.11e+8 found=7.89e+30 avail=0 clips=7.89e+30 unused=7.88e+30 trust=20/20 d=1,1,6,5,1,1,1,4 honor=0 yomi=1.13e+6 P/M=264/167 gifts=0 creat=1.91e+5 ops=1.73e+5
+60min probes=2.97e+7 drift=1.23e+8 found=8.68e+30 avail=0 clips=8.68e+30 unused=8.67e+30 trust=20/20 d=1,1,6,5,1,1,1,4 honor=9843 yomi=1.38e+6 P/M=271/188 gifts=0 creat=1.80e+4 ops=1.89e+5
+65min probes=1.18e+7 drift=1.31e+8 found=9.59e+30 avail=0 clips=9.59e+30 unused=9.59e+30 trust=20/20 d=1,1,6,5,1,1,1,4 honor=1.94e+4 yomi=1.59e+6 P/M=277/210 gifts=0 creat=4.48e+4 ops=2.15e+5
+70min probes=1.36e+7 drift=1.42e+8 found=1.04e+31 avail=0 clips=1.04e+31 unused=1.04e+31 trust=20/20 d=1,1,6,5,1,1,1,4 honor=2.90e+4 yomi=1.88e+6 P/M=277/238 gifts=0 creat=7.50e+4 ops=2.43e+5
+75min probes=1.42e+7 drift=1.53e+8 found=1.11e+31 avail=0 clips=1.11e+31 unused=1.11e+31 trust=20/20 d=1,1,6,5,1,1,1,4 honor=4.86e+4 yomi=2.07e+6 P/M=293/250 gifts=0 creat=1.46e+4 ops=2.55e+5
+80min probes=1.13e+7 drift=1.61e+8 found=1.18e+31 avail=0 clips=1.18e+31 unused=1.18e+31 trust=20/20 d=1,1,6,5,1,1,1,4 honor=5.81e+4 yomi=2.36e+6 P/M=321/250 gifts=0 creat=3.53e+4 ops=2.50e+5
+85min probes=1.14e+7 drift=1.69e+8 found=1.24e+31 avail=0 clips=1.24e+31 unused=1.24e+31 trust=20/20 d=1,1,6,5,1,1,1,4 honor=6.77e+4 yomi=2.58e+6 P/M=356/250 gifts=0 creat=6.00e+4 ops=2.55e+5
+90min probes=1.36e+7 drift=1.77e+8 found=1.31e+31 avail=0 clips=1.31e+31 unused=1.31e+31 trust=20/20 d=1,1,6,5,1,1,1,4 honor=7.73e+4 yomi=2.84e+6 P/M=384/250 gifts=0 creat=8.98e+4 ops=2.53e+5
+95min probes=1.17e+7 drift=1.84e+8 found=1.38e+31 avail=0 clips=1.38e+31 unused=1.38e+31 trust=20/20 d=1,1,6,5,1,1,1,4 honor=8.69e+4 yomi=3.04e+6 P/M=412/250 gifts=0 creat=1.25e+5 ops=2.55e+5
+100min probes=5.46e+7 drift=9.32e+7 found=1.63e+31 avail=0 clips=1.63e+31 unused=1.63e+31 trust=30/30 d=1,1,16,5,1,1,1,4 honor=1.45e+4 yomi=2.67e+6 P/M=444/250 gifts=0 creat=1.48e+4 ops=2.50e+5
+105min probes=3.23e+13 drift=1.57e+12 found=1.04e+35 avail=0 clips=1.04e+35 unused=1.04e+35 trust=30/30 d=1,1,16,5,1,1,1,4 honor=6.12e+4 yomi=2.94e+6 P/M=489/250 gifts=0 creat=6.79e+4 ops=2.55e+5
+110min probes=3.42e+20 drift=1.10e+19 found=1.10e+42 avail=0 clips=1.10e+42 unused=1.10e+42 trust=30/30 d=1,1,16,5,1,1,1,4 honor=6.57e+4 yomi=3.21e+6 P/M=611/250 gifts=0 creat=1.51e+5 ops=2.51e+5
+115min probes=3.61e+27 drift=7.91e+25 found=1.18e+49 avail=0 clips=1.18e+49 unused=1.18e+49 trust=30/30 d=1,1,16,5,1,1,1,4 honor=8.03e+4 yomi=3.34e+6 P/M=876/250 gifts=0 creat=1.52e+5 ops=2.55e+5
+120min probes=4.23e+32 drift=1.33e+31 found=6.04e+54 avail=0 clips=6.04e+54 unused=6.03e+54 trust=40/40 d=1,1,18,5,1,1,1,4 honor=1.33e+4 yomi=2.46e+6 P/M=1341/250 gifts=0 creat=1.27e+5 ops=2.54e+5
+125min probes=4.15e+32 drift=1.53e+31 found=1.90e+55 avail=0 clips=1.90e+55 unused=1.90e+55 trust=40/40 d=1,1,22,5,1,1,1,4 honor=4.76e+4 yomi=2.33e+6 P/M=1874/250 gifts=0 creat=1.13e+5 ops=2.52e+5
+{} phase 3 minutes: 129.3 errors 0
