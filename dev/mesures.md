@@ -2,7 +2,7 @@
 
 *Maintainer's working notes, in French: benchmark results of the bots in the simulator.*
 
-Journaux bruts, résultats JSON, recherche de réglages (`tune-p1.jsonl`) et instantanés : `dev/mesures/`.
+Journaux bruts, résultats JSON, recherche de réglages (`tune-p1.jsonl`) et instantanés : `dev/mesures/`. `tune-p1.jsonl` est à écarter : ses mutations partaient du milieu de chaque plage et non des défauts du bot (défaut de `sim/tune.js` corrigé le 01/12/2026), et le bot a changé de structure depuis.
 
 Étalon : temps de jeu (ticks de 10 ms) jusqu'au message de fin du jeu (`milestoneFlag` 15), dans le simulateur, à graine fixe, sans triche sauf mention. Une ligne par mesure, la plus récente en tête de chaque tableau ; le code mesuré est le commit cité.
 

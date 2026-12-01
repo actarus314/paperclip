@@ -29,7 +29,7 @@ Seule liste de ce qui reste à faire, à vérifier, à décider ou à surveiller
 
 | Lot | Items | Type et relecture | Fichiers possédés | Prérequis | Statut |
 |---|---|---|---|---|---|
-| N1 | PC-28 | outillage ; contrôle par commandes (parité, banc), relecture du cahier suivant en contexte neuf | `dev/mesures.md`, `dev/mesures/`, `dev/lots/` | Romain : Node 26, Claude Code et `claude remote-control` sur le NUC (cahier, Prérequis) | préparé : `dev/lots/N1-nuc.md` |
+| N1 | PC-28 | outillage ; contrôle par commandes (parité, banc, essai de `tools/remote.sh`), relecture du cahier suivant en contexte neuf | `tools/`, `dev/mesures.md`, `dev/mesures/`, `dev/lots/` | Romain : dépôt et gitleaks sur le Mac, sessions locales permises dans Claude Desktop, accès SSH au Docker du NUC (cahier, Prérequis) | préparé : `dev/lots/N1-nuc.md` |
 
 ## Lignes
 
@@ -62,4 +62,4 @@ Seule liste de ce qui reste à faire, à vérifier, à décider ou à surveiller
 | PC-25 | P2 | bot | Panneau du script utilisateur (mode Conseil et bascules par module), lot d'interface à part : skill `interface-outil` (captures, contrastes, relecture ciblée) | Claude | — | ouvert |
 | PC-26 | P2 | stratégie | Anticipation par simulation (`sim/run-mpc.js`) : mesurer le gain sur une partie complète, puis la porter dans le navigateur (simulateur léger dans un worker) pour le mode Conseil | Claude | — | ouvert |
 | PC-27 | P2 | bot | Essai du script utilisateur dans un vrai navigateur (Tampermonkey, page officielle), sur une page sans sauvegarde de Romain : le jeu sauvegarde dans le navigateur et l'essai écraserait sa partie | Claude, Romain pour l'installation | — | ouvert |
-| PC-28 | P2 | outillage | Passage du projet sous Claude Code : les calculs longs (recherche de réglages, parties multi-graines, anticipation par simulation) y survivent aux réponses, ce que la session claude.ai ne permet pas (2 cœurs, tâches de fond arrêtées après la réponse) ; puis ligne de lancement et cahier de lot | Romain (prérequis), puis Claude | N1 | ouvert : NUC choisi par Romain le 01/12 (24 cœurs contre 10, portable bruyant et en veille sous charge longue) ; attend les prérequis du cahier |
+| PC-28 | P2 | outillage | Passage du projet sous Claude Code, calculs longs déportés : les calculs longs (recherche de réglages, parties multi-graines, anticipation par simulation) y survivent aux réponses, ce que la session claude.ai ne permet pas (2 cœurs, tâches de fond arrêtées après la réponse) ; puis ligne de lancement et cahier de lot | Romain (prérequis), puis Claude | N1 | ouvert : Claude Code reste sur le Mac, calculs ciblés envoyés au NUC par SSH dans des conteneurs Docker éphémères (Romain, 01/12) ; attend les prérequis du cahier |
