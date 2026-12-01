@@ -18,7 +18,7 @@ Seule liste de ce qui reste à faire, à vérifier, à décider ou à surveiller
 | `dev/contexte.md` | source : savoir, décisions, état, pièges |
 | `dev/AVANCEMENT.md` | source : ce qui reste |
 | `game/fetch.sh`, `game/checksums.sha256` | source : version du jeu étudiée |
-| `sim/` | source : simulateur et contrôle de parité |
+| `sim/` | source : simulateur, contrôle de parité, banc des bots (`run-bot.js`) |
 
 ## Lignes
 
@@ -37,3 +37,6 @@ Seule liste de ce qui reste à faire, à vérifier, à décider ou à surveiller
 | PC-11 | P2 | dépendances | Demande de Renovate jsdom 24 → 31 (sert seulement au contrôle de parité) : la passer avec `npm run parity` vert | Claude | — | ouvert |
 | PC-12 | P3 | méthode | Règle « dépôt public = tout en anglais sauf `dev/` » écrite seulement dans le `CLAUDE.md` d'awesome-lego et de ce dépôt : la porter dans une skill (passation, paragraphe des dépôts publics, ou audit-depot), dans les sources du dépôt harnais | Claude, Romain publie | — | ouvert : à proposer à Romain |
 | PC-13 | P3 | méthode | Faits d'outil à porter dans `faits-outils.md` de la skill passation : le relais git des sessions dans le nuage refuse toute écriture de réglages d'un dépôt (« Repository settings writes are not permitted through this proxy »), même avec les droits d'administration ; la création d'une règle de dépôt demande la confirmation passkey de Romain | Claude, Romain publie | — | ouvert : avec PC-12 |
+| PC-14 | P2 | outillage | Veille du jeu en ligne, reprise du conseiller Taxe au Giga (`.github/workflows/veille.yml`, `dev/veille/`) : un workflow planifié lance `game/fetch.sh` et ouvre un ticket si une empreinte change ; remplace la surveillance à la main de PC-10 | Claude | — | ouvert |
+| PC-15 | P2 | outillage | Intégration continue, reprise des deux dépôts Taxe au Giga (`tests.yml`) : `npm run parity` et les tests du bot à chaque poussée et demande de fusion | Claude | — | ouvert |
+| PC-16 | P2 | bot | Forme du script, reprise de Taxe au Giga : poignée `window.__paperclip` (état, `stats()`, journal, fonctions pures exposées aux tests), réglages persistés (`localStorage`) et exportables en profil JSON validé strictement, page d'installation sur GitHub Pages | Claude | — | ouvert |

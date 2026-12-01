@@ -4,7 +4,8 @@
   "description": "Offline simulator of Universal Paperclips",
   "scripts": {
     "parity": "node parity.js 300 7",
-    "trial": "node sim.js 120"
+    "trial": "node sim.js 120",
+    "bot": "node run-bot.js"
   },
   "dependencies": {
     "jsdom": "^24.1.3"

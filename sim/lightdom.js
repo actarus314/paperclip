@@ -5,6 +5,7 @@
 
 function createDocument(html, evalGame, globalObject) {
   const byId = new Map();
+  const allNodes = [];
   // Browser named access: an element with an id can be read as a global variable,
   // as long as no game variable has that name.
   const expose = id => {
@@ -17,12 +18,25 @@ function createDocument(html, evalGame, globalObject) {
     }
   };
 
+  const ENTITIES = { nbsp: '\u00a0', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+  const decode = t => t.replace(/&(#\d+|#x[0-9a-f]+|\w+);?/gi, (x, e) => e[0] === '#'
+    ? String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1)) : (ENTITIES[e.toLowerCase()] ?? x));
+
   class Node {
     constructor(tag) {
       this.tagName = (tag || '').toUpperCase(); this.childNodes = []; this.parentNode = null;
-      this.style = {}; this.attrs = {}; this._id = ''; this._html = ''; this.value = '';
+      this.style = {}; this.attrs = {}; this._id = ''; this._html = ''; this._value = '';
       this.disabled = false; this.onclick = null; this.listeners = {}; this.checked = false;
-      this.selectedIndex = 0; this.className = '';
+      this.selectedIndex = 0; this.className = ''; this._page = false;
+      allNodes.push(this);
+    }
+    // A node is in the page if it was parsed from index2.html or hangs from such a node.
+    get isConnected() { let n = this; while (n) { if (n._page) return true; n = n.parentNode; } return false; }
+    // <select>: value follows the selected option, as in a browser
+    get value() { if (this.tagName === 'SELECT') { const o = this.options[this.selectedIndex]; return o ? o.value : ''; } return this._value; }
+    set value(v) {
+      if (this.tagName === 'SELECT') { const i = this.options.findIndex(o => o.value === String(v)); if (i >= 0) this.selectedIndex = i; return; }
+      this._value = String(v);
     }
     get id() { return this._id; }
     set id(v) {
@@ -32,9 +46,9 @@ function createDocument(html, evalGame, globalObject) {
     }
     get innerHTML() { return this._html; }
     set innerHTML(v) { this._html = String(v); for (const c of this.childNodes) c.parentNode = null; this.childNodes = []; }
-    get textContent() { return this._html; }
+    get textContent() { return decode(this._html.replace(/<[^>]*>/g, '')) + this.childNodes.map(c => c.textContent).join(''); }
     set textContent(v) { this.innerHTML = v; }
-    get innerText() { return this._html; }
+    get innerText() { return this.textContent; }
     set innerText(v) { this.innerHTML = v; }
     get firstChild() { return this.childNodes[0] || null; }
     get lastChild() { return this.childNodes[this.childNodes.length - 1] || null; }
@@ -54,6 +68,8 @@ function createDocument(html, evalGame, globalObject) {
       c.parentNode = this; return c;
     }
     removeChild(c) { const i = this.childNodes.indexOf(c); if (i >= 0) this.childNodes.splice(i, 1); c.parentNode = null; return c; }
+    querySelectorAll(sel) { const out = []; const walk = n => { for (const c of n.childNodes) { if (matches(c, sel)) out.push(c); walk(c); } }; walk(this); return out; }
+    querySelector(sel) { return this.querySelectorAll(sel)[0] || null; }
     remove() { if (this.parentNode) this.parentNode.removeChild(this); }
     addEventListener(t, f) { (this.listeners[t] = this.listeners[t] || []).push(f); }
     removeEventListener() {}
@@ -73,12 +89,26 @@ function createDocument(html, evalGame, globalObject) {
     }
   }
 
+  // Simple selectors only: tag, #id, .class, with an optional :enabled / :disabled
+  function matches(n, sel) {
+    const m = /^([a-zA-Z]*)(?:#([\w-]+))?((?:\.[\w-]+)*)(:enabled|:disabled)?$/.exec(sel.trim());
+    if (!m) throw new Error('lightdom: unsupported selector ' + sel);
+    const [, tag, id, cls, pseudo] = m;
+    if (tag && n.tagName !== tag.toUpperCase()) return false;
+    if (id && n._id !== id) return false;
+    if (cls) { const have = n.className.split(/\s+/); if (!cls.split('.').filter(Boolean).every(c => have.includes(c))) return false; }
+    if (pseudo === ':enabled' && n.disabled) return false;
+    if (pseudo === ':disabled' && !n.disabled) return false;
+    return true;
+  }
+
   const document = {
-    getElementById: id => byId.get(String(id)) || null,
+    getElementById: id => { const n = byId.get(String(id)); return n && n.isConnected ? n : null; },
     createElement: tag => new Node(tag),
     createTextNode: t => { const n = new Node('#text'); n._html = String(t); return n; },
-    querySelector: () => null, querySelectorAll: () => [],
-    addEventListener() {}, body: new Node('body'), title: 'Universal Paperclips',
+    querySelectorAll: sel => allNodes.filter(n => n.tagName !== '#TEXT' && n.isConnected && matches(n, sel)),
+    querySelector: sel => document.querySelectorAll(sel)[0] || null,
+    addEventListener() {}, body: Object.assign(new Node('body'), { _page: true }), title: 'Universal Paperclips',
   };
 
   // Page elements: every tag with an id (quoted or not, as in index2.html), with its useful
@@ -91,11 +121,14 @@ function createDocument(html, evalGame, globalObject) {
   let m;
   while ((m = reTag.exec(html))) {
     const [, tag, a1, i1, i2, i3, a2] = m; const id = i1 ?? i2 ?? i3; const a = a1 + ' ' + a2;
-    const n = new Node(tag); n.id = id;
+    const n = new Node(tag); n._page = true;
+    if (byId.has(id)) n._id = id; else n.id = id; // duplicate id: getElementById returns the first one, as in a browser
     for (const k of ['onclick', 'value', 'class', 'type', 'min', 'max', 'step']) { const v = attr(a, k); if (v !== null) n.setAttribute(k, v); }
     const st = attr(a, 'style');
     if (st) st.split(';').forEach(d => { const [k, v] = d.split(':'); if (k && v) n.style[k.trim().replace(/-(\w)/g, (x, c) => c.toUpperCase())] = v.trim(); });
     if (/\bdisabled\b/i.test(a)) n.disabled = true;
+    const lead = /^([^<]*)/.exec(html.slice(reTag.lastIndex)); // initial text, up to the next tag
+    if (lead && lead[1].trim() && tag.toLowerCase() !== 'select') n._html = lead[1].trim();
     if (tag.toLowerCase() === 'select') {
       const end = html.indexOf('</select>', m.index);
       const block = html.slice(m.index, end);
